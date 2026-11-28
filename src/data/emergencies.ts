@@ -4,11 +4,10 @@ import {
   FireExtinguisher,
   Flame,
   Footprints,
-  HeartPulse,
+  Cross,
   PersonStanding,
   Phone,
   Shield,
-  Siren,
   TriangleAlert,
   User,
   Wind,
@@ -33,12 +32,12 @@ export const emergencies: Record<EmergencyType, Emergency> = {
   accident: {
     type: "accident",
     icon: CarFront,
-    protocolIcons: [PersonStanding, TriangleAlert, HeartPulse, Shield, Siren],
+    protocolIcons: [PersonStanding, TriangleAlert, Cross, Shield, User],
   },
   other: {
     type: "other",
     icon: Phone,
-    protocolIcons: [User, Eye, Phone, HeartPulse, Shield, User],
+    protocolIcons: [User, Eye, Phone, Cross, Shield, User],
   },
 };
 

@@ -52,38 +52,39 @@ function gpsFix(mode: "live" | "weak"): Pick<LocationState, "coords" | "accuracy
       accuracy: 180,
     };
   }
-  const jitter = () => (Math.random() - 0.5) * 0.00004;
-  return {
-    coords: { lat: BASE_COORDS.lat + jitter(), lng: BASE_COORDS.lng + jitter() },
-    accuracy: 5,
-  };
+  // Exactly the position shown in the Figma frames (48.71640, 21.26110, ±5 m).
+  return { coords: { ...BASE_COORDS }, accuracy: 5 };
 }
 
 export function LocationProvider({ children }: { children: ReactNode }) {
   const { gpsMode } = useSimulation();
   const [refreshKey, setRefreshKey] = useState(0);
-  const [state, setState] = useState<LocationState>({
-    status: "searching",
-    coords: null,
-    accuracy: null,
-    updatedAt: null,
+  // A working GPS starts "LIVE" right away, as in the Figma frames.
+  const [state, setState] = useState<LocationState>(() => ({
+    status: gpsMode === "live" ? "live" : "searching",
+    ...(gpsMode === "live" ? gpsFix("live") : { coords: null, accuracy: null }),
+    updatedAt: gpsMode === "live" ? Date.now() : null,
     source: "gps",
     manualAddress: "",
-  });
+  }));
 
   // (Re)acquire a GPS fix whenever the simulated GPS mode changes or the user refreshes.
   useEffect(() => {
-    setState((s) => (s.source === "manual" ? s : { ...s, status: "searching" }));
+    const instant = gpsMode === "live" && refreshKey === 0;
+    if (!instant) setState((s) => (s.source === "manual" ? s : { ...s, status: "searching" }));
 
-    const timeout = window.setTimeout(() => {
-      setState((s) => {
-        if (s.source === "manual") return s;
-        if (gpsMode === "unavailable") {
-          return { ...s, status: "unavailable", coords: null, accuracy: null, updatedAt: null };
-        }
-        return { ...s, status: gpsMode, ...gpsFix(gpsMode), updatedAt: Date.now() };
-      });
-    }, SEARCH_DURATION_MS);
+    const timeout = window.setTimeout(
+      () => {
+        setState((s) => {
+          if (s.source === "manual") return s;
+          if (gpsMode === "unavailable") {
+            return { ...s, status: "unavailable", coords: null, accuracy: null, updatedAt: null };
+          }
+          return { ...s, status: gpsMode, ...gpsFix(gpsMode), updatedAt: Date.now() };
+        });
+      },
+      instant ? 0 : SEARCH_DURATION_MS,
+    );
 
     // Live position keeps updating while GPS works.
     const interval =

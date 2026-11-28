@@ -16,7 +16,6 @@ interface EmergencyTexts {
 
 const en = {
   appName: "Emergency 112",
-  languageLabel: "Language",
   skipToContent: "Skip to content",
   back: "Back",
   close: "Close",
@@ -42,7 +41,7 @@ const en = {
         "Pull the alarm and use a fire extinguisher (if safe)",
         "Use stairs, not the elevator, to evacuate",
         "Move to a designated safe meeting point outside",
-        "Once you are safe, call 150 (fire brigade) or 112 if nobody has yet",
+        "Call 101 or 112 once you are safe",
       ],
     },
     accident: {
@@ -54,10 +53,10 @@ const en = {
       protocolTitle: "Traffic accident Protocol",
       protocol: [
         "Stay calm and ensure your safety",
-        "Turn on hazard lights and set up the warning triangle",
+        "Turn on hazard lights",
         "Check for injuries",
         "Move to a safe location if possible",
-        "Wait for rescuers and follow their instructions",
+        "Wait for the Quick Response Team",
       ],
     },
     other: {
@@ -70,7 +69,7 @@ const en = {
       protocol: [
         "Stay calm and ensure your safety",
         "Assess the danger around you",
-        "Keep your phone on – the dispatcher may call you back",
+        "Call emergency services: 112",
         "Check for injuries and help others if safe",
         "Move to a safe location",
         "Follow official instructions and wait for rescuers",
@@ -155,7 +154,6 @@ const en = {
       "What happened, how many people need help and anything that helps rescuers find you.",
     optional: "(optional)",
     placeholder: "Describe the problem...",
-    voiceSample: "Two people inside, one is injured, smoke on the third floor",
     error: "Write a few words before sending.",
     send: "Send",
     sentToast: "Details sent to the dispatcher",
@@ -163,19 +161,9 @@ const en = {
     sentAt: (time: string) => `Sent ${time}`,
   },
 
-  voice: {
-    start: "Dictate by voice",
-    stop: "Stop dictation",
-    listening: "Listening… speak now",
-    simulated: "Speech recognition is not available here – a sample text was inserted.",
-    denied: "Microphone access is blocked. Allow it in the browser settings.",
-    noSpeech: "No speech detected. Try again.",
-    error: "Speech recognition failed. Try again or type the text.",
-  },
-
   call: {
     header: "Emergency",
-    connecting: "Calling 112…",
+    connecting: "Calling 112...",
     connected: "Connected to 112",
     failed: "Call failed",
     noSignalTitle: "No network signal",
@@ -213,20 +201,7 @@ const en = {
   },
 
   protocol: {
-    intro: "Follow these steps while you wait for help.",
     viewMap: "View Map",
-    callAgain: "Call 112 again",
-  },
-
-  demo: {
-    label: "Prototype simulation",
-    gps: "GPS",
-    call: "Call",
-    gpsLive: "Live",
-    gpsWeak: "Weak",
-    gpsUnavailable: "None",
-    callConnects: "Connects",
-    callFails: "Fails",
   },
 };
 
@@ -234,7 +209,6 @@ export type Translations = typeof en;
 
 const sk: Translations = {
   appName: "Tiesňová linka 112",
-  languageLabel: "Jazyk",
   skipToContent: "Preskočiť na obsah",
   back: "Späť",
   close: "Zavrieť",
@@ -260,7 +234,7 @@ const sk: Translations = {
         "Spustite alarm a použite hasiaci prístroj (ak je to bezpečné)",
         "Na únik použite schody, nie výťah",
         "Presuňte sa na bezpečné zhromaždisko vonku",
-        "Keď ste v bezpečí a nikto ešte nevolal, volajte 150 (hasiči) alebo 112",
+        "Keď ste v bezpečí, volajte 101 alebo 112",
       ],
     },
     accident: {
@@ -272,10 +246,10 @@ const sk: Translations = {
       protocolTitle: "Postup pri dopravnej nehode",
       protocol: [
         "Zachovajte pokoj a zaistite svoju bezpečnosť",
-        "Zapnite výstražné svetlá a postavte výstražný trojuholník",
+        "Zapnite výstražné svetlá",
         "Skontrolujte, či nie sú zranení",
         "Ak je to možné, presuňte sa na bezpečné miesto",
-        "Počkajte na záchranárov a riaďte sa ich pokynmi",
+        "Počkajte na tím rýchlej pomoci",
       ],
     },
     other: {
@@ -288,7 +262,7 @@ const sk: Translations = {
       protocol: [
         "Zachovajte pokoj a zaistite svoju bezpečnosť",
         "Zhodnoťte nebezpečenstvo okolo seba",
-        "Majte zapnutý telefón – dispečer vám môže zavolať späť",
+        "Zavolajte záchranné zložky: 112",
         "Skontrolujte zranených a pomôžte, ak je to bezpečné",
         "Presuňte sa na bezpečné miesto",
         "Riaďte sa pokynmi a počkajte na záchranárov",
@@ -373,22 +347,11 @@ const sk: Translations = {
       "Čo sa stalo, koľko ľudí potrebuje pomoc a čokoľvek, čo pomôže záchranárom nájsť vás.",
     optional: "(nepovinné)",
     placeholder: "Opíšte problém...",
-    voiceSample: "Vnútri sú dvaja ľudia, jeden je zranený, dym na treťom poschodí",
     error: "Pred odoslaním napíšte aspoň pár slov.",
     send: "Odoslať",
     sentToast: "Podrobnosti odoslané dispečerovi",
     sentList: "Odoslané podrobnosti",
     sentAt: (time) => `Odoslané ${time}`,
-  },
-
-  voice: {
-    start: "Diktovať hlasom",
-    stop: "Zastaviť diktovanie",
-    listening: "Počúvam… hovorte",
-    simulated: "Rozpoznávanie reči tu nie je dostupné – vložili sme ukážkový text.",
-    denied: "Prístup k mikrofónu je zablokovaný. Povoľte ho v nastaveniach prehliadača.",
-    noSpeech: "Nezachytili sme žiadnu reč. Skúste to znova.",
-    error: "Rozpoznávanie reči zlyhalo. Skúste to znova alebo text napíšte.",
   },
 
   call: {
@@ -429,20 +392,7 @@ const sk: Translations = {
   },
 
   protocol: {
-    intro: "Kým čakáte na pomoc, postupujte podľa týchto krokov.",
     viewMap: "Zobraziť mapu",
-    callAgain: "Volať 112 znova",
-  },
-
-  demo: {
-    label: "Simulácia prototypu",
-    gps: "GPS",
-    call: "Hovor",
-    gpsLive: "Funguje",
-    gpsWeak: "Slabé",
-    gpsUnavailable: "Žiadne",
-    callConnects: "Spojí sa",
-    callFails: "Zlyhá",
   },
 };
 

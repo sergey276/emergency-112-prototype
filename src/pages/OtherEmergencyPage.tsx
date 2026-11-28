@@ -21,9 +21,9 @@ export function OtherEmergencyPage() {
 
   return (
     <>
-      <PageHeader title={texts.screenTitle} variant="center" borderless />
+      <PageHeader title={texts.screenTitle} variant="centerPlain" />
       <div className="mx-auto flex w-full max-w-md flex-col px-6 pb-6">
-        <h2 className="mt-1 text-[28px] leading-[34px] font-bold">{texts.question}</h2>
+        <h2 className="mt-[13px] text-[28px] leading-[34px] font-bold">{texts.question}</h2>
         <p className="mt-[7px] max-w-[270px] text-[14.5px] leading-5 text-muted-foreground">
           {texts.subtitle}
         </p>
@@ -74,6 +74,7 @@ export function OtherEmergencyPage() {
           </button>
         </div>
 
+        {/* Problem scenario only (?gps=weak | unavailable). */}
         <LocationProblem mapLink="/map?for=other" className="mt-3.5" />
 
         <DetailsForm type="other" variant="card" className="mt-[17px]" />

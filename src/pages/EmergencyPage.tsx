@@ -4,7 +4,6 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CallButton } from "@/components/emergency/CallButton";
 import { DetailsForm } from "@/components/emergency/DetailsForm";
 import { LocationProblem } from "@/components/emergency/LocationProblem";
-import { LocationSummary } from "@/components/emergency/LocationSummary";
 import { emergencies, isEmergencyType } from "@/data/emergencies";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { cn } from "@/lib/utils";
@@ -19,7 +18,6 @@ export function EmergencyPage() {
 
   const texts = t.emergencies[type];
   const Icon = emergencies[type].icon;
-  const mapLink = `/map?for=${type}`;
   // The Fire frame uses a light, left-set question; the Accident frame a bold, centred one.
   const isFire = type === "fire";
 
@@ -55,10 +53,8 @@ export function EmergencyPage() {
             <p className="text-[13px] font-semibold">{t.emergency.whatNowTitle}</p>
             <p className="text-[13px] text-muted-foreground">{t.emergency.whatNowText}</p>
           </div>
-          <div className="mt-[11px] flex flex-col gap-[11px]">
-            <LocationSummary mapLink={mapLink} />
-            <LocationProblem mapLink={mapLink} />
-          </div>
+          {/* Problem scenario only (?gps=weak | unavailable) – not part of the default frame. */}
+          <LocationProblem mapLink={`/map?for=${type}`} className="mt-[11px]" />
         </section>
         <DetailsForm type={type} className="mt-[18px] flex-1 md:mb-6 md:rounded-xl" />
       </div>
