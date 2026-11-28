@@ -28,7 +28,7 @@ const gpsOptions: Option<GpsMode>[] = [
 
 const callOptions: Option<CallMode>[] = [
   { value: "connects", label: "Call connects", hint: "Dispatcher answers after ~2 s" },
-  { value: "fails", label: "Call fails", hint: "No network – call cannot be connected" },
+  { value: "fails", label: "Call fails", hint: "No network – the first call attempt fails" },
 ];
 
 function OptionGroup<T extends string>({

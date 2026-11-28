@@ -17,6 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import type { Emergency } from "@/data/emergencies";
 import { formatCoords } from "@/data/location";
 import { useLocation } from "@/state/LocationContext";
+import { useReport } from "@/state/ReportContext";
 
 interface SmsFallbackDialogProps {
   emergency: Emergency;
@@ -26,12 +27,14 @@ interface SmsFallbackDialogProps {
 /** Fallback when a voice call fails – a pre-filled emergency SMS the user can edit. */
 export function SmsFallbackDialog({ emergency, onSent }: SmsFallbackDialogProps) {
   const { coords, manualAddress } = useLocation();
+  const { details } = useReport();
   const [open, setOpen] = useState(false);
 
   const prefilled = [
     `EMERGENCY: ${emergency.label}.`,
     coords && `GPS: ${formatCoords(coords)}.`,
     manualAddress && `Address: ${manualAddress}.`,
+    ...details[emergency.type].map((d) => `${d.text.replace(/[.!?]$/, "")}.`),
     "Please send help.",
   ]
     .filter(Boolean)

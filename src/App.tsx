@@ -8,27 +8,30 @@ import { HomePage } from "@/pages/HomePage";
 import { MapPage } from "@/pages/MapPage";
 import { ProtocolPage } from "@/pages/ProtocolPage";
 import { LocationProvider } from "@/state/LocationContext";
+import { ReportProvider } from "@/state/ReportContext";
 import { SimulationProvider } from "@/state/SimulationContext";
 
 export default function App() {
   return (
     <SimulationProvider>
       <LocationProvider>
-        <HashRouter>
-          <Routes>
-            <Route element={<AppLayout withNav />}>
-              <Route index element={<HomePage />} />
-              <Route path="map" element={<MapPage />} />
-              <Route path="emergency/:type/protocol" element={<ProtocolPage />} />
-            </Route>
-            <Route element={<AppLayout />}>
-              <Route path="emergency/:type" element={<EmergencyPage />} />
-              <Route path="emergency/:type/call" element={<CallPage />} />
-            </Route>
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </HashRouter>
-        <Toaster />
+        <ReportProvider>
+          <HashRouter>
+            <Routes>
+              <Route element={<AppLayout withNav />}>
+                <Route index element={<HomePage />} />
+                <Route path="map" element={<MapPage />} />
+                <Route path="emergency/:type/protocol" element={<ProtocolPage />} />
+              </Route>
+              <Route element={<AppLayout />}>
+                <Route path="emergency/:type" element={<EmergencyPage />} />
+                <Route path="emergency/:type/call" element={<CallPage />} />
+              </Route>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </HashRouter>
+          <Toaster />
+        </ReportProvider>
       </LocationProvider>
     </SimulationProvider>
   );

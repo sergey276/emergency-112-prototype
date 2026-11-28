@@ -1,12 +1,11 @@
-import { Link, Navigate, useParams } from "react-router-dom";
-import { Phone } from "lucide-react";
+import { Navigate, useParams } from "react-router-dom";
 
 import { PageHeader } from "@/components/layout/PageHeader";
+import { CallButton } from "@/components/emergency/CallButton";
 import { DetailsForm } from "@/components/emergency/DetailsForm";
 import { LocationProblem } from "@/components/emergency/LocationProblem";
 import { LocationSummary } from "@/components/emergency/LocationSummary";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
 import { emergencies, isEmergencyType } from "@/data/emergencies";
 import { OtherEmergencyPage } from "@/pages/OtherEmergencyPage";
 
@@ -17,6 +16,7 @@ export function EmergencyPage() {
 
   const emergency = emergencies[type];
   const Icon = emergency.icon;
+  const mapLink = `/map?for=${type}`;
 
   return (
     <>
@@ -31,20 +31,15 @@ export function EmergencyPage() {
             <p className="mt-3 text-2xl text-muted-foreground">{emergency.subtitle}</p>
           )}
         </div>
-        <Button asChild size="xl">
-          <Link to={`/emergency/${type}/call`}>
-            <Phone />
-            Call 112
-          </Link>
-        </Button>
-        <LocationSummary mapLink={`/map?for=${type}`} />
-        <LocationProblem mapLink={`/map?for=${type}`} />
+        <CallButton type={type} />
         <Alert>
           <AlertTitle>What now?</AlertTitle>
           <AlertDescription>Stay safe. The dispatcher will guide you.</AlertDescription>
         </Alert>
+        <LocationSummary mapLink={mapLink} />
+        <LocationProblem mapLink={mapLink} />
+        <DetailsForm type={type} />
       </div>
-      <DetailsForm />
     </>
   );
 }

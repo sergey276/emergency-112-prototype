@@ -78,7 +78,7 @@ export const emergencies: Record<EmergencyType, Emergency> = {
     cardDescription: "Anything else – describe it to the dispatcher",
     screenTitle: "Emergency",
     question: "Help us find you",
-    subtitle: "Tap and describe your current situation in as much detail as possible.",
+    subtitle: "Call 112 and tell the dispatcher what happened. We share your location.",
     icon: Phone,
     protocolTitle: "Emergency Protocol",
     protocol: [

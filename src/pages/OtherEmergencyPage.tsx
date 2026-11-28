@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { MapPin, Phone, RefreshCw, Send } from "lucide-react";
+import { MapPin, RefreshCw } from "lucide-react";
 
 import { PageHeader } from "@/components/layout/PageHeader";
+import { CallButton } from "@/components/emergency/CallButton";
+import { DetailsForm } from "@/components/emergency/DetailsForm";
 import { LocationProblem } from "@/components/emergency/LocationProblem";
 import { LocationStatusBadge } from "@/components/emergency/LocationStatusBadge";
 import { MapControls } from "@/components/emergency/MapControls";
 import { SimulatedMap } from "@/components/emergency/SimulatedMap";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { emergencies } from "@/data/emergencies";
 import { formatCoords } from "@/data/location";
 import { useLocation } from "@/state/LocationContext";
@@ -26,6 +26,8 @@ export function OtherEmergencyPage() {
           <h2 className="text-4xl font-bold">{emergency.question}</h2>
           <p className="mt-2 text-lg text-muted-foreground">{emergency.subtitle}</p>
         </div>
+
+        <CallButton type="other" />
 
         <SimulatedMap
           coords={coords}
@@ -52,31 +54,19 @@ export function OtherEmergencyPage() {
               {coords ? formatCoords(coords) : "Unknown"}
             </p>
           </div>
-          <button onClick={refresh} className="flex flex-col items-center text-xs text-muted-foreground">
-            <RefreshCw className="size-5 text-foreground" />
-            Update in real time
-          </button>
+          <Button variant="ghost" onClick={refresh}>
+            <RefreshCw />
+            Refresh
+          </Button>
         </div>
 
         <LocationProblem mapLink="/map?for=other" />
 
-        <div className="flex flex-col gap-3 rounded-xl border bg-muted p-4">
-          <p className="flex items-center gap-3 font-medium">
-            <Send className="size-5" />
-            Describe your problem:
-          </p>
-          <Textarea
-            placeholder="Tap and describe your problem..."
-            className="border-0 bg-transparent px-0 shadow-none"
-          />
-        </div>
-
-        <Button asChild variant="outline" size="xl">
-          <Link to="/emergency/other/call">
-            <Phone />
-            Call 112
-          </Link>
-        </Button>
+        <DetailsForm
+          type="other"
+          label="Describe your situation"
+          hint="What happened, how many people need help and anything that helps rescuers find you."
+        />
       </div>
     </>
   );
