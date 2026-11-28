@@ -1,6 +1,8 @@
+import { useRef } from "react";
 import { Outlet } from "react-router-dom";
 
 import { BottomNav } from "@/components/layout/BottomNav";
+import { LocationAnnouncer } from "@/components/layout/LocationAnnouncer";
 
 interface AppLayoutProps {
   /** Screens of the emergency flow (detail, call) hide the navigation, as in the Figma design. */
@@ -8,12 +10,30 @@ interface AppLayoutProps {
 }
 
 export function AppLayout({ withNav = false }: AppLayoutProps) {
+  const mainRef = useRef<HTMLElement>(null);
+
   return (
     <div className="flex min-h-dvh flex-col">
-      <main id="main" className="flex flex-1 flex-col">
+      <a
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          mainRef.current?.focus();
+        }}
+        className="sr-only z-50 rounded-md bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+      >
+        Skip to content
+      </a>
+      {withNav && <BottomNav />}
+      <main
+        id="main"
+        ref={mainRef}
+        tabIndex={-1}
+        className="flex flex-1 flex-col outline-none max-md:order-first"
+      >
         <Outlet />
       </main>
-      {withNav && <BottomNav />}
+      <LocationAnnouncer />
     </div>
   );
 }

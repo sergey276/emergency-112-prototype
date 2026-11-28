@@ -21,21 +21,23 @@ export function LocationSummary({ mapLink }: { mapLink: string }) {
   return (
     <Link
       to={mapLink}
-      className="flex items-center gap-4 rounded-xl border bg-muted p-4 outline-none hover:border-foreground/40 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      className="flex gap-3 rounded-xl border bg-muted p-4 outline-none hover:border-foreground/40 focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >
-      <MapPin className="size-6 shrink-0" aria-hidden="true" />
-      <span className="flex flex-1 flex-col items-start gap-1">
+      <MapPin className="mt-0.5 size-6 shrink-0" aria-hidden="true" />
+      <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
         <span className="text-sm text-muted-foreground">Location shared with 112</span>
         <span className="text-lg font-medium tabular-nums">{value}</span>
         {manualAddress && <span className="text-sm">“{manualAddress}”</span>}
         {displayStatus === "live" && accuracy !== null && (
           <span className="text-sm text-muted-foreground">Accuracy ±{accuracy} m</span>
         )}
-        <LocationStatusBadge className="mt-1 h-7 shadow-none" />
-      </span>
-      <span className="flex items-center gap-1 text-sm font-medium">
-        Check on map
-        <ChevronRight className="size-5" aria-hidden="true" />
+        <span className="mt-1 flex w-full flex-wrap items-center justify-between gap-2">
+          <LocationStatusBadge className="h-7 shadow-none" />
+          <span className="flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline">
+            Check on map
+            <ChevronRight className="size-4" aria-hidden="true" />
+          </span>
+        </span>
       </span>
     </Link>
   );

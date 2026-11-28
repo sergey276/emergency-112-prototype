@@ -1,6 +1,7 @@
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import { AppLayout } from "@/components/layout/AppLayout";
+import { RouteFocus } from "@/components/layout/RouteFocus";
 import { Toaster } from "@/components/ui/sonner";
 import { CallPage } from "@/pages/CallPage";
 import { EmergencyPage } from "@/pages/EmergencyPage";
@@ -17,6 +18,7 @@ export default function App() {
       <LocationProvider>
         <ReportProvider>
           <HashRouter>
+            <RouteFocus />
             <Routes>
               <Route element={<AppLayout withNav />}>
                 <Route index element={<HomePage />} />

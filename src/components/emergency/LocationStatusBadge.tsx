@@ -17,13 +17,13 @@ export function LocationStatusBadge({ className }: { className?: string }) {
     searching: (
       <>
         <LoaderCircle className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
-        Searching for GPS…
+        Searching GPS…
       </>
     ),
     live: (
       <>
         <span className="size-2.5 rounded-full bg-success" aria-hidden="true" />
-        LIVE · updated {updatedAt ? secondsAgo(updatedAt, now) : 0} s ago
+        LIVE · {updatedAt ? secondsAgo(updatedAt, now) : 0} s ago
       </>
     ),
     weak: (
@@ -41,13 +41,16 @@ export function LocationStatusBadge({ className }: { className?: string }) {
     manual: (
       <>
         <Pencil aria-hidden="true" />
-        Location set manually
+        Set manually
       </>
     ),
   }[displayStatus];
 
   return (
-    <Badge variant="outline" className={cn("h-8 px-3 text-sm shadow-sm [&>svg]:size-4", className)}>
+    <Badge
+      variant="outline"
+      className={cn("h-8 px-3 text-sm shadow-sm [&>svg]:size-4", className)}
+    >
       {content}
     </Badge>
   );

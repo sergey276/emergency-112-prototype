@@ -25,16 +25,20 @@ export function EmergencyOptionCard({
     <Link
       to={to}
       className={cn(
-        "group flex items-center gap-5 rounded-xl border transition-colors outline-none hover:border-foreground/40 focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "group flex h-full items-center gap-5 rounded-xl border transition-colors outline-none hover:border-foreground/40 focus-visible:ring-[3px] focus-visible:ring-ring/50",
         large ? "min-h-36 bg-muted px-6 py-6" : "min-h-14 bg-background px-5 py-3",
       )}
     >
-      <Icon className={cn("shrink-0", large ? "size-14 stroke-[1.25]" : "size-6")} aria-hidden="true" />
+      <Icon className={cn("shrink-0", large ? "size-14 stroke-[1.25]" : "size-6")} />
       <span className="flex flex-1 flex-col gap-1">
         <span className={cn(large ? "text-3xl font-medium" : "text-lg font-medium")}>{label}</span>
-        {description && <span className="text-lg text-muted-foreground">{description}</span>}
+        {description && (
+          <span className={cn("text-muted-foreground", large ? "text-lg" : "text-sm")}>
+            {description}
+          </span>
+        )}
       </span>
-      <ChevronRight className="size-6 shrink-0" aria-hidden="true" />
+      <ChevronRight className="size-6 shrink-0" />
     </Link>
   );
 }

@@ -29,7 +29,8 @@ function Alert({
   return (
     <div
       data-slot="alert"
-      role="alert"
+      // Only problems interrupt the screen reader; informative boxes are plain notes.
+      role={variant === "destructive" || variant === "warning" ? "alert" : "note"}
       className={cn(alertVariants({ variant }), className)}
       {...props}
     />

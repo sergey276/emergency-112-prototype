@@ -14,7 +14,7 @@ export function ProtocolPage() {
   return (
     <>
       <PageHeader title={emergency.protocolTitle} backTo="/" />
-      <div className="mx-auto flex w-full max-w-md flex-col gap-8 px-5 py-8">
+      <div className="mx-auto flex w-full max-w-md flex-col gap-8 px-5 py-8 md:max-w-2xl">
         <p className="text-lg text-muted-foreground">Follow these steps while you wait for help.</p>
         <ProtocolList steps={emergency.protocol} />
         <div className="flex flex-col gap-3">

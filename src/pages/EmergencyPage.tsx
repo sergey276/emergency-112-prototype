@@ -21,24 +21,30 @@ export function EmergencyPage() {
   return (
     <>
       <PageHeader title={emergency.screenTitle} />
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-5 py-8">
-        <div className="mx-auto flex size-36 items-center justify-center rounded-full border bg-muted">
-          <Icon className="size-16 stroke-[1.25]" />
-        </div>
-        <div className="text-center">
-          <h2 className="text-4xl font-bold">{emergency.question}</h2>
-          {emergency.subtitle && (
-            <p className="mt-3 text-2xl text-muted-foreground">{emergency.subtitle}</p>
-          )}
-        </div>
-        <CallButton type={type} />
-        <Alert>
-          <AlertTitle>What now?</AlertTitle>
-          <AlertDescription>Stay safe. The dispatcher will guide you.</AlertDescription>
-        </Alert>
-        <LocationSummary mapLink={mapLink} />
-        <LocationProblem mapLink={mapLink} />
-        <DetailsForm type={type} />
+      <div className="mx-auto grid w-full max-w-md flex-1 grid-cols-1 content-start gap-5 px-5 py-8 lg:max-w-5xl lg:grid-cols-2 lg:gap-x-12">
+        <section aria-labelledby="emergency-question" className="flex flex-col gap-5">
+          <div className="mx-auto flex size-36 items-center justify-center rounded-full border bg-muted">
+            <Icon className="size-16 stroke-[1.25]" />
+          </div>
+          <div className="text-center">
+            <h2 id="emergency-question" className="text-4xl font-bold">
+              {emergency.question}
+            </h2>
+            {emergency.subtitle && (
+              <p className="mt-3 text-2xl text-muted-foreground">{emergency.subtitle}</p>
+            )}
+          </div>
+          <CallButton type={type} />
+          <Alert>
+            <AlertTitle>What now?</AlertTitle>
+            <AlertDescription>Stay safe. The dispatcher will guide you.</AlertDescription>
+          </Alert>
+        </section>
+        <section aria-label="Location and details" className="flex flex-col gap-5">
+          <LocationSummary mapLink={mapLink} />
+          <LocationProblem mapLink={mapLink} />
+          <DetailsForm type={type} />
+        </section>
       </div>
     </>
   );

@@ -1,4 +1,4 @@
-import { useRef, type MouseEvent, type ReactNode } from "react";
+import { useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 
 import { BASE_COORDS, type Coords } from "@/data/location";
 import { cn } from "@/lib/utils";
@@ -49,8 +49,10 @@ interface SimulatedMapProps {
   coords: Coords | null;
   accuracy: number | null;
   zoom?: number;
-  /** When provided, clicking the map moves the pin there. */
-  onPick?: (coords: Coords) => void;
+  /** When provided, clicking the map (or arrow keys) moves the pin there. */
+  onPick?: (coords: Coords, via: "pointer" | "keyboard") => void;
+  /** Accessible description of what the map shows. */
+  label?: string;
   className?: string;
   children?: ReactNode;
 }
@@ -60,6 +62,7 @@ export function SimulatedMap({
   accuracy,
   zoom = 1,
   onPick,
+  label = "Map with your location",
   className,
   children,
 }: SimulatedMapProps) {
@@ -73,55 +76,82 @@ export function SimulatedMap({
     const matrix = groupRef.current.getScreenCTM();
     if (!matrix) return;
     const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-    onPick(pointToCoords(point.x, point.y));
+    onPick(pointToCoords(point.x, point.y), "pointer");
+  }
+
+  // Keyboard alternative to tapping: arrow keys move the pin by ~20 m.
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (!onPick) return;
+    const step = 9 / zoom;
+    const delta: Record<string, [number, number]> = {
+      ArrowUp: [0, -step],
+      ArrowDown: [0, step],
+      ArrowLeft: [-step, 0],
+      ArrowRight: [step, 0],
+    };
+    const move = delta[event.key];
+    if (!move) return;
+    event.preventDefault();
+    onPick(pointToCoords(focus.x + move[0], focus.y + move[1]), "keyboard");
   }
 
   return (
     <div className={cn("relative overflow-hidden bg-[#e7eaee]", className)}>
-      <svg
-        viewBox={`0 0 ${SIZE} ${SIZE}`}
-        preserveAspectRatio="xMidYMid slice"
-        className={cn("absolute inset-0 size-full", onPick && "cursor-crosshair")}
-        onClick={handleClick}
-        aria-hidden="true"
+      <div
+        className="absolute inset-0 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset"
+        {...(onPick
+          ? {
+              role: "application",
+              tabIndex: 0,
+              "aria-label": `${label}. Use arrow keys to move the pin.`,
+              onKeyDown: handleKeyDown,
+            }
+          : { role: "img", "aria-label": label })}
       >
-        <g
-          ref={groupRef}
-          transform={`translate(${focus.x} ${focus.y}) scale(${zoom}) translate(${-focus.x} ${-focus.y})`}
-          style={{ transition: "transform 200ms ease" }}
+        <svg
+          viewBox={`0 0 ${SIZE} ${SIZE}`}
+          preserveAspectRatio="xMidYMid slice"
+          className={cn("absolute inset-0 size-full", onPick && "cursor-crosshair")}
+          onClick={handleClick}
+          aria-hidden="true"
         >
-          <rect x={-SIZE} y={-SIZE} width={SIZE * 3} height={SIZE * 3} fill="#e7eaee" />
-          {BUILDINGS.map((d) => (
-            <path key={d} d={d} fill="#dadee4" stroke="#c3c8cf" strokeWidth={1.5} />
-          ))}
-          {ROADS.map((d) => (
-            <path key={`o${d}`} d={d} fill="none" stroke="#b5bcc6" strokeWidth={20} strokeLinecap="round" />
-          ))}
-          {ROADS.map((d) => (
-            <path key={d} d={d} fill="none" stroke="#ffffff" strokeWidth={16} strokeLinecap="round" />
-          ))}
-
-          {pin && (
-            <g transform={`translate(${pin.x} ${pin.y})`}>
-              {accuracyRadius > 0 && (
-                <>
-                  <circle r={accuracyRadius / zoom} fill="rgba(26,127,69,0.08)" stroke="#5fb383" strokeWidth={2 / zoom} />
-                  <circle r={(accuracyRadius * 1.4) / zoom} fill="none" stroke="#a5d6b8" strokeWidth={1.5 / zoom} />
-                </>
-              )}
-              <g transform={`scale(${1 / zoom})`}>
-                <circle r={9} fill="#fff" stroke="#1f2328" strokeWidth={3} />
-                <circle r={4} fill="#1f2328" />
-                <path
-                  d="M0 -16 C-6 -24 -14 -30 -14 -40 A14 14 0 0 1 14 -40 C14 -30 6 -24 0 -16 Z"
-                  fill="#1f2328"
-                />
-                <circle cy={-40} r={5.5} fill="#fff" />
+          <g
+            ref={groupRef}
+            transform={`translate(${focus.x} ${focus.y}) scale(${zoom}) translate(${-focus.x} ${-focus.y})`}
+          >
+            <rect x={-SIZE} y={-SIZE} width={SIZE * 3} height={SIZE * 3} fill="#e7eaee" />
+            {BUILDINGS.map((d) => (
+              <path key={d} d={d} fill="#dadee4" stroke="#c3c8cf" strokeWidth={1.5} />
+            ))}
+            {ROADS.map((d) => (
+              <path key={`o${d}`} d={d} fill="none" stroke="#b5bcc6" strokeWidth={20} strokeLinecap="round" />
+            ))}
+            {ROADS.map((d) => (
+              <path key={d} d={d} fill="none" stroke="#ffffff" strokeWidth={16} strokeLinecap="round" />
+            ))}
+  
+            {pin && (
+              <g transform={`translate(${pin.x} ${pin.y})`}>
+                {accuracyRadius > 0 && (
+                  <>
+                    <circle r={accuracyRadius} fill="rgba(26,127,69,0.08)" stroke="#5fb383" strokeWidth={2 / zoom} />
+                    <circle r={accuracyRadius * 1.4} fill="none" stroke="#a5d6b8" strokeWidth={1.5 / zoom} />
+                  </>
+                )}
+                <g transform={`scale(${1 / zoom})`}>
+                  <circle r={9} fill="#fff" stroke="#1f2328" strokeWidth={3} />
+                  <circle r={4} fill="#1f2328" />
+                  <path
+                    d="M0 -16 C-6 -24 -14 -30 -14 -40 A14 14 0 0 1 14 -40 C14 -30 6 -24 0 -16 Z"
+                    fill="#1f2328"
+                  />
+                  <circle cy={-40} r={5.5} fill="#fff" />
+                </g>
               </g>
-            </g>
-          )}
-        </g>
-      </svg>
+            )}
+          </g>
+        </svg>
+      </div>
       {children}
     </div>
   );

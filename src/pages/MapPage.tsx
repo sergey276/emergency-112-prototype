@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Check, Info, Pencil } from "lucide-react";
+import { Check, Info } from "lucide-react";
 import { toast } from "sonner";
 
 import { PageHeader } from "@/components/layout/PageHeader";
 import { LocationCard } from "@/components/emergency/LocationCard";
-import { LocationStatusBadge } from "@/components/emergency/LocationStatusBadge";
 import { MapControls } from "@/components/emergency/MapControls";
 import { SimulatedMap } from "@/components/emergency/SimulatedMap";
 import { Button } from "@/components/ui/button";
@@ -24,14 +23,17 @@ export function MapPage() {
   // With weak / no GPS the user can place the pin right away.
   const canPick = adjusting || hasProblem;
 
-  function pick(position: Coords) {
+  function pick(position: Coords, via: "pointer" | "keyboard") {
     setManualCoords(position);
-    setAdjusting(false);
-    toast.success("Pin moved – this location will be shared");
+    // Keyboard users move the pin step by step, so stay in adjust mode for them.
+    if (via === "pointer") {
+      setAdjusting(false);
+      toast.success("Pin moved – this location will be shared");
+    }
   }
 
   const hint = canPick
-    ? "Tap the map where you are to move the pin."
+    ? "Tap the map where you are to move the pin (or use arrow keys)."
     : displayStatus === "searching"
       ? "Looking for your position…"
       : "Check that the pin shows where you are.";
@@ -39,31 +41,31 @@ export function MapPage() {
   return (
     <>
       <PageHeader title="Map" />
-      <SimulatedMap
-        coords={coords}
-        accuracy={displayStatus === "manual" ? null : accuracy}
-        zoom={zoom}
-        onPick={canPick ? pick : undefined}
-        className="min-h-[560px] flex-1"
-      >
-        <div className="absolute inset-x-4 top-4 flex flex-col items-start gap-3 pr-16">
-          <LocationStatusBadge />
-          <div className="flex w-full items-center gap-3 rounded-xl border bg-background p-3 shadow-sm">
-            <Info className="size-6 shrink-0 fill-foreground text-background" />
-            <span className="flex-1">{hint}</span>
-            {!canPick && displayStatus !== "searching" && (
-              <Button variant="outline" size="sm" onClick={() => setAdjusting(true)}>
-                <Pencil />
-                Adjust
-              </Button>
-            )}
+      <p aria-live="polite" className="flex items-center gap-3 border-b bg-background px-5 py-3">
+        <Info className="size-5 shrink-0 fill-foreground text-background" />
+        {hint}
+      </p>
+      <div className="relative flex flex-1 flex-col lg:flex-row">
+        <SimulatedMap
+          coords={coords}
+          accuracy={displayStatus === "manual" ? null : accuracy}
+          zoom={zoom}
+          onPick={canPick ? pick : undefined}
+          label="Map with your location"
+          className="min-h-[600px] flex-1"
+        >
+          <div className="absolute top-4 right-4">
+            <MapControls zoom={zoom} onZoomChange={setZoom} onRecenter={() => setZoom(1)} />
           </div>
-        </div>
-        <div className="absolute top-4 right-4">
-          <MapControls zoom={zoom} onZoomChange={setZoom} onRecenter={() => setZoom(1)} />
-        </div>
-        <div className="absolute inset-x-4 bottom-4 flex flex-col gap-3">
-          <LocationCard />
+        </SimulatedMap>
+
+        <aside
+          aria-label="Your location"
+          className="absolute inset-x-4 bottom-4 flex flex-col gap-3 lg:static lg:w-96 lg:justify-end lg:border-l lg:p-6"
+        >
+          <LocationCard
+            onAdjust={!canPick && displayStatus !== "searching" ? () => setAdjusting(true) : undefined}
+          />
           {returnTo && (
             <Button asChild size="lg" className="shadow-md">
               <Link to={returnTo}>
@@ -72,8 +74,8 @@ export function MapPage() {
               </Link>
             </Button>
           )}
-        </div>
-      </SimulatedMap>
+        </aside>
+      </div>
     </>
   );
 }

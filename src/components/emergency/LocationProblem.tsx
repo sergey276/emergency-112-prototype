@@ -48,13 +48,13 @@ export function LocationProblem({ mapLink }: { mapLink: string }) {
           </span>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button asChild variant="outline" size="sm">
+          <Button asChild variant="outline">
             <Link to={mapLink}>
               <MapPin />
               Set pin on map
             </Link>
           </Button>
-          <Button variant="ghost" size="sm" onClick={refresh}>
+          <Button variant="ghost" onClick={refresh}>
             Try GPS again
           </Button>
         </div>

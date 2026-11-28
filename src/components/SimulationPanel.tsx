@@ -72,7 +72,7 @@ export function SimulationPanel() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="sm" className="mx-auto text-muted-foreground">
+        <Button variant="ghost" className="mx-auto text-muted-foreground">
           <FlaskConical />
           Prototype: simulate GPS &amp; call problems
         </Button>
