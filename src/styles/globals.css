@@ -80,3 +80,18 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 }
+
+/* Custom component not available in shadcn/ui: call waveform animation */
+@keyframes call-wave {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.call-wave-bar {
+  animation: call-wave 1.1s ease-in-out infinite;
+}

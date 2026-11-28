@@ -1,0 +1,35 @@
+import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
+
+import { AppLayout } from "@/components/layout/AppLayout";
+import { Toaster } from "@/components/ui/sonner";
+import { CallPage } from "@/pages/CallPage";
+import { EmergencyPage } from "@/pages/EmergencyPage";
+import { HomePage } from "@/pages/HomePage";
+import { MapPage } from "@/pages/MapPage";
+import { ProtocolPage } from "@/pages/ProtocolPage";
+import { LocationProvider } from "@/state/LocationContext";
+import { SimulationProvider } from "@/state/SimulationContext";
+
+export default function App() {
+  return (
+    <SimulationProvider>
+      <LocationProvider>
+        <HashRouter>
+          <Routes>
+            <Route element={<AppLayout withNav />}>
+              <Route index element={<HomePage />} />
+              <Route path="map" element={<MapPage />} />
+              <Route path="emergency/:type/protocol" element={<ProtocolPage />} />
+            </Route>
+            <Route element={<AppLayout />}>
+              <Route path="emergency/:type" element={<EmergencyPage />} />
+              <Route path="emergency/:type/call" element={<CallPage />} />
+            </Route>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </HashRouter>
+        <Toaster />
+      </LocationProvider>
+    </SimulationProvider>
+  );
+}
