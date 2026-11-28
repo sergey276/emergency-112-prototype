@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Check, Info } from "lucide-react";
+import { Info } from "lucide-react";
 import { toast } from "sonner";
 
 import { PageHeader } from "@/components/layout/PageHeader";
 import { LocationCard } from "@/components/emergency/LocationCard";
-import { MapControls } from "@/components/emergency/MapControls";
+import { LocationStatusBadge } from "@/components/emergency/LocationStatusBadge";
+import { RecenterButton, ZoomControls } from "@/components/emergency/MapControls";
 import { SimulatedMap } from "@/components/emergency/SimulatedMap";
 import { Button } from "@/components/ui/button";
 import { isEmergencyType } from "@/data/emergencies";
@@ -13,6 +14,7 @@ import type { Coords } from "@/data/location";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useLocation } from "@/state/LocationContext";
 
+/** Figma frame 03 · Map (360 × 720). */
 export function MapPage() {
   const { t } = useLanguage();
   const { coords, accuracy, displayStatus, hasProblem, setManualCoords } = useLocation();
@@ -42,37 +44,43 @@ export function MapPage() {
 
   return (
     <>
-      <PageHeader title={t.map.title} />
-      <p aria-live="polite" className="flex items-center gap-3 border-b bg-background px-5 py-3">
-        <Info className="size-5 shrink-0 fill-foreground text-background" />
-        {hint}
-      </p>
+      <PageHeader title={t.map.title} variant="map" />
       <div className="relative flex flex-1 flex-col lg:flex-row">
         <SimulatedMap
           coords={coords}
           accuracy={displayStatus === "manual" ? null : accuracy}
           zoom={zoom}
           onPick={canPick ? pick : undefined}
-          className="min-h-[600px] flex-1"
+          className="min-h-[538px] flex-1"
         >
-          <div className="absolute top-4 right-4">
-            <MapControls zoom={zoom} onZoomChange={setZoom} onRecenter={() => setZoom(1)} />
+          <div className="pointer-events-none absolute top-[25px] right-[75px] left-6 flex flex-col items-start gap-2.5">
+            <LocationStatusBadge />
+            <p
+              aria-live="polite"
+              className="flex min-h-[55px] w-full max-w-[261px] items-center gap-2.5 rounded-xl border bg-background px-3 py-2 text-[13px] leading-[17px] shadow-sm"
+            >
+              <Info className="size-5 shrink-0 fill-foreground text-background" />
+              {hint}
+            </p>
+          </div>
+          <div className="absolute top-[54px] right-[19px] flex flex-col gap-[13px]">
+            <ZoomControls zoom={zoom} onZoomChange={setZoom} />
+            <RecenterButton onClick={() => setZoom(1)} />
           </div>
         </SimulatedMap>
 
         <aside
           aria-label={t.location.yourLocation}
-          className="absolute inset-x-4 bottom-4 flex flex-col gap-3 lg:static lg:w-96 lg:justify-end lg:border-l lg:p-6"
+          className="absolute right-[17px] bottom-[18px] left-[21px] flex flex-col gap-2.5 lg:static lg:w-96 lg:justify-end lg:border-l lg:p-6"
         >
           <LocationCard
-            onAdjust={!canPick && displayStatus !== "searching" ? () => setAdjusting(true) : undefined}
+            onAdjust={
+              !canPick && displayStatus !== "searching" ? () => setAdjusting(true) : undefined
+            }
           />
           {returnTo && (
-            <Button asChild size="lg" className="shadow-md">
-              <Link to={returnTo}>
-                <Check />
-                {coords ? t.map.continue : t.map.continueWithout}
-              </Link>
+            <Button asChild className="h-12 rounded-xl text-base shadow-md">
+              <Link to={returnTo}>{coords ? t.map.continue : t.map.continueWithout}</Link>
             </Button>
           )}
         </aside>

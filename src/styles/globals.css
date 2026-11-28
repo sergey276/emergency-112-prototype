@@ -9,20 +9,20 @@
  * because the design system has no token for the "LIVE" status indicator.
  */
 :root {
-  --radius: 0.875rem;
+  --radius: 0.75rem; /* 12 px – boxes and buttons in the Figma frames */
 
   --background: #ffffff;
-  --foreground: #1f2328;
+  --foreground: #212529;
   --card: #ffffff;
   --card-foreground: #1f2328;
   --popover: #ffffff;
   --popover-foreground: #1f2328;
-  --primary: #1f2328;
+  --primary: #212529;
   --primary-foreground: #ffffff;
   --secondary: #f5f6f8;
   --secondary-foreground: #1f2328;
   --muted: #f5f6f8;
-  --muted-foreground: #565d68;
+  --muted-foreground: #5b616b;
   --accent: #eceef1;
   --accent-foreground: #1f2328;
   --destructive: #c4262e;
@@ -31,13 +31,14 @@
   --success-foreground: #ffffff;
   --warning: #9a5b00;
   --warning-muted: #fff6e5;
-  --border: #d0d4da;
+  --border: #d3d7dc;
+  --border-strong: #a7adb5; /* outlined buttons (Other emergency, End call) */
   --input: #c3c8cf;
   --ring: #1f2328;
 }
 
 @theme inline {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -60,13 +61,14 @@
   --color-warning: var(--warning);
   --color-warning-muted: var(--warning-muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 4px); /* 16 px – large cards */
 }
 
 @layer base {

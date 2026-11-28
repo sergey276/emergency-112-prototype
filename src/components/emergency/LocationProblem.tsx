@@ -7,13 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { cn } from "@/lib/utils";
 import { useLocation } from "@/state/LocationContext";
 
 /**
  * Problem state: GPS is weak or unavailable. The call is never blocked –
  * the user gets a way to describe or set the location instead.
  */
-export function LocationProblem({ mapLink }: { mapLink: string }) {
+export function LocationProblem({ mapLink, className }: { mapLink: string; className?: string }) {
   const { t } = useLanguage();
   const { displayStatus, accuracy, manualAddress, setManualAddress, refresh } = useLocation();
   const inputId = useId();
@@ -23,7 +24,10 @@ export function LocationProblem({ mapLink }: { mapLink: string }) {
   const unavailable = displayStatus === "unavailable";
 
   return (
-    <Alert variant={unavailable ? "destructive" : "warning"}>
+    <Alert
+      variant={unavailable ? "destructive" : "warning"}
+      className={cn("text-[13px]", className)}
+    >
       {unavailable ? <CircleAlert /> : <TriangleAlert />}
       <AlertTitle>
         {unavailable ? t.problem.unavailableTitle : t.problem.weakTitle(accuracy)}

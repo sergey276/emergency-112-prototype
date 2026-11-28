@@ -20,3 +20,6 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local screenshots (not part of the source)
+/*.png

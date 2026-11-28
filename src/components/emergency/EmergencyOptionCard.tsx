@@ -8,7 +8,7 @@ interface EmergencyOptionCardProps {
   label: string;
   description?: string;
   icon: LucideIcon;
-  /** `large` = primary emergency type, `compact` = secondary row ("Other emergency"). */
+  /** `large` = Fire / Accident card, `compact` = "Other emergency" row (Figma frame 02 · Home). */
   size?: "large" | "compact";
 }
 
@@ -25,20 +25,22 @@ export function EmergencyOptionCard({
     <Link
       to={to}
       className={cn(
-        "group flex h-full items-center gap-5 rounded-xl border transition-colors outline-none hover:border-foreground/40 focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        large ? "min-h-36 bg-muted px-6 py-6" : "min-h-14 bg-background px-5 py-3",
+        "flex items-center outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        large
+          ? "h-[165px] gap-[22px] rounded-xl border bg-muted pr-3.5 pl-[26px] hover:border-foreground/40"
+          : "h-[47px] gap-3.5 rounded-lg border border-border-strong bg-background pr-3.5 pl-[15px] hover:bg-muted",
       )}
     >
-      <Icon className={cn("shrink-0", large ? "size-14 stroke-[1.25]" : "size-6")} />
-      <span className="flex flex-1 flex-col gap-1">
-        <span className={cn(large ? "text-3xl font-medium" : "text-lg font-medium")}>{label}</span>
-        {description && (
-          <span className={cn("text-muted-foreground", large ? "text-lg" : "text-sm")}>
+      <Icon className={cn("shrink-0", large ? "size-11 stroke-[1.25]" : "size-5 stroke-[1.75]")} />
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className={large ? "text-2xl leading-7 font-medium" : "text-[17px]"}>{label}</span>
+        {large && description && (
+          <span className="mt-1.5 text-[17px] leading-[23px] text-muted-foreground">
             {description}
           </span>
         )}
       </span>
-      <ChevronRight className="size-6 shrink-0" />
+      <ChevronRight className="size-6 shrink-0 stroke-[1.75]" />
     </Link>
   );
 }

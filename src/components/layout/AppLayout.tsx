@@ -16,30 +16,31 @@ export function AppLayout({ withNav = false }: AppLayoutProps) {
   const mainRef = useRef<HTMLElement>(null);
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <a
-        href="#main"
-        onClick={(e) => {
-          e.preventDefault();
-          mainRef.current?.focus();
-        }}
-        className="sr-only z-50 rounded-md bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
-      >
-        {t.skipToContent}
-      </a>
-      {withNav && <BottomNav />}
-      <main
-        id="main"
-        ref={mainRef}
-        tabIndex={-1}
-        className="flex flex-1 flex-col outline-none max-md:order-first"
-      >
-        <Outlet />
-      </main>
-      <div className="max-md:order-first">
-        <DemoBar />
+    <>
+      {/* The app fills exactly one screen; the prototype demo bar sits below it. */}
+      <div className="flex min-h-dvh flex-col">
+        <a
+          href="#main"
+          onClick={(e) => {
+            e.preventDefault();
+            mainRef.current?.focus();
+          }}
+          className="sr-only z-50 rounded-md bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        >
+          {t.skipToContent}
+        </a>
+        {withNav && <BottomNav />}
+        <main
+          id="main"
+          ref={mainRef}
+          tabIndex={-1}
+          className="flex flex-1 flex-col outline-none max-md:order-first"
+        >
+          <Outlet />
+        </main>
+        <LocationAnnouncer />
       </div>
-      <LocationAnnouncer />
-    </div>
+      <DemoBar />
+    </>
   );
 }

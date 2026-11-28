@@ -11,7 +11,7 @@ export function SharedLocationNote() {
 
   if (!coords && !manualAddress) {
     return (
-      <p className="flex items-start gap-2 text-sm">
+      <p className="mt-1 flex items-start gap-2 text-xs">
         <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
         {t.call.sharedLocationMissing}
       </p>
@@ -19,7 +19,7 @@ export function SharedLocationNote() {
   }
 
   return (
-    <p className="flex items-start gap-2 text-sm">
+    <p className="mt-1 flex items-start gap-2 text-xs">
       <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
       <span>
         {t.call.sharedLocation}{" "}

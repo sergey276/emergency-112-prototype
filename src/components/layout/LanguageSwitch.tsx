@@ -1,8 +1,8 @@
-import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { LANGUAGES } from "@/i18n/translations";
 import { cn } from "@/lib/utils";
 
+/** Compact SK / EN switch – not in the Figma frames, so kept small and out of the layout flow. */
 export function LanguageSwitch({ className }: { className?: string }) {
   const { lang, setLang, t } = useLanguage();
 
@@ -10,20 +10,24 @@ export function LanguageSwitch({ className }: { className?: string }) {
     <div
       role="group"
       aria-label={t.languageLabel}
-      className={cn("flex shrink-0 rounded-md border p-0.5", className)}
+      className={cn("flex shrink-0 rounded-full border bg-background p-0.5 text-xs", className)}
     >
       {LANGUAGES.map((code) => (
-        <Button
+        <button
           key={code}
-          variant={lang === code ? "default" : "ghost"}
-          size="sm"
+          type="button"
           lang={code}
           aria-pressed={lang === code}
           onClick={() => setLang(code)}
-          className="h-10 min-w-11 px-2"
+          className={cn(
+            "h-7 min-w-8 rounded-full px-2 font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+            lang === code
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:text-foreground",
+          )}
         >
           {code.toUpperCase()}
-        </Button>
+        </button>
       ))}
     </div>
   );

@@ -124,18 +124,42 @@ export function SimulatedMap({
               <path key={d} d={d} fill="#dadee4" stroke="#c3c8cf" strokeWidth={1.5} />
             ))}
             {ROADS.map((d) => (
-              <path key={`o${d}`} d={d} fill="none" stroke="#b5bcc6" strokeWidth={20} strokeLinecap="round" />
+              <path
+                key={`o${d}`}
+                d={d}
+                fill="none"
+                stroke="#b5bcc6"
+                strokeWidth={20}
+                strokeLinecap="round"
+              />
             ))}
             {ROADS.map((d) => (
-              <path key={d} d={d} fill="none" stroke="#ffffff" strokeWidth={16} strokeLinecap="round" />
+              <path
+                key={d}
+                d={d}
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth={16}
+                strokeLinecap="round"
+              />
             ))}
-  
+
             {pin && (
               <g transform={`translate(${pin.x} ${pin.y})`}>
                 {accuracyRadius > 0 && (
                   <>
-                    <circle r={accuracyRadius} fill="rgba(26,127,69,0.08)" stroke="#5fb383" strokeWidth={2 / zoom} />
-                    <circle r={accuracyRadius * 1.4} fill="none" stroke="#a5d6b8" strokeWidth={1.5 / zoom} />
+                    <circle
+                      r={accuracyRadius}
+                      fill="rgba(26,127,69,0.08)"
+                      stroke="#5fb383"
+                      strokeWidth={2 / zoom}
+                    />
+                    <circle
+                      r={accuracyRadius * 1.4}
+                      fill="none"
+                      stroke="#a5d6b8"
+                      strokeWidth={1.5 / zoom}
+                    />
                   </>
                 )}
                 <g transform={`scale(${1 / zoom})`}>

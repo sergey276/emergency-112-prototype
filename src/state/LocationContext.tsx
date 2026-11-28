@@ -47,7 +47,10 @@ const LIVE_UPDATE_MS = 2000;
 function gpsFix(mode: "live" | "weak"): Pick<LocationState, "coords" | "accuracy"> {
   if (mode === "weak") {
     // A weak indoor fix – off by ~130 m and with a large accuracy radius.
-    return { coords: { lat: BASE_COORDS.lat + 0.0009, lng: BASE_COORDS.lng - 0.0011 }, accuracy: 180 };
+    return {
+      coords: { lat: BASE_COORDS.lat + 0.0009, lng: BASE_COORDS.lng - 0.0011 },
+      accuracy: 180,
+    };
   }
   const jitter = () => (Math.random() - 0.5) * 0.00004;
   return {

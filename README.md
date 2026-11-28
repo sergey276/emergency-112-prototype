@@ -1,4 +1,4 @@
-# Tiesňová linka 112 – implementovaný prototyp
+| Iba angličtina | Prepínač SK/EN na úvodnej obrazovke, `lang` dokumentu || Implementácia sa odkláňala od návrhu | Rozmery, písmo Inter a varianty komponentov (`PageHeader`, `CallButton`, `DetailsForm`) podľa rámcov 360 × 720 | Figma návrh | Porovnanie screenshotov 360 × 720 s rámcami | Povinný krok *Map* pred volaním zdržiava | Výber núdze vedie priamo na *Call 112*# Tiesňová linka 112 – implementovaný prototyp
 
 Webový prototyp aplikácie na rýchle privolanie pomoci na linku 112 so zdieľaním polohy (React + HTML + CSS).
 Predmet UX2, 3. odovzdávka. Autor: Yulian Shershun.
@@ -23,21 +23,21 @@ Produkčný build: `npm run build`, náhľad buildu: `npm run preview`.
 ### Ako prejsť scenáre
 
 - **Hlavný scenár:**
-  1. Na úvodnej obrazovke zvoľte *Požiar*.
+  1. Na úvodnej obrazovke zvoľte *Fire*.
   2. Na obrazovke núdze skontrolujte polohu, ktorá sa odošle na 112.
-  3. Voliteľne napíšte alebo nadiktujte podrobnosti a stlačte *Poslať dispečerovi*.
-  4. Stlačte *Volať 112* a počkajte na *Spojené so 112* (zobrazí sa odoslaná poloha).
-  5. Stlačte *Ukončiť hovor* a potvrďte. Zobrazí sa postup pri požiari.
-- **Problémový scenár (zlyhanie GPS a hovoru):** v paneli *Simulácia prototypu* pod aplikáciou zvoľte *GPS: Žiadne* a *Hovor: Zlyhá*. Rovnaký stav nastaví adresa `?gps=unavailable&call=fails`.
+  3. Voliteľne napíšte alebo nadiktujte podrobnosti a stlačte *Send*.
+  4. Stlačte *Call 112* a počkajte na *Connected to 112* (zobrazí sa odoslaná poloha).
+  5. Stlačte *End call* a potvrďte. Zobrazí sa *Fire Emergency Protocol*.
+- **Problémový scenár (zlyhanie GPS a hovoru):** v paneli *Prototype simulation* pod aplikáciou zvoľte *GPS: None* a *Call: Fails*. Rovnaký stav nastaví adresa `?gps=unavailable&call=fails`.
   - Obrazovka núdze upozorní, že polohu nevieme zistiť. Volanie však nie je blokované.
   - Môžete napísať adresu alebo orientačný bod, prípadne označiť miesto na mape.
-  - Prvý hovor zlyhá. Ponúkne sa *Skúsiť volať znova* a predvyplnená *Núdzová SMS* s polohou a podrobnosťami.
+  - Prvý hovor zlyhá. Ponúkne sa *Try calling again* a predvyplnená núdzová SMS s polohou a podrobnosťami.
 - **Neštandardné stavy:**
-  - *GPS: Slabé* – nepresná poloha ±180 m, varovanie a možnosť posunúť špendlík ťuknutím alebo šípkami.
+  - *GPS: Weak* – nepresná poloha ±180 m, varovanie a možnosť posunúť špendlík ťuknutím alebo šípkami.
   - Pokus odoslať prázdny popis – chybová správa pri poli.
   - Ukončenie hovoru – vyžaduje potvrdenie.
-- **Jazyk:** prepínač *SK / EN* v hlavičke každej obrazovky, prípadne `?lang=en`.
-- **Responzivita:** zmeňte šírku okna. Od 768 px sa navigácia presunie hore a karty sú v dvoch stĺpcoch. Od 1024 px má obrazovka núdze dva stĺpce a mapa bočný panel.
+- **Jazyk:** rozhranie je predvolene v angličtine ako Figma návrh. Prepínač *SK / EN* je na úvodnej obrazovke, prípadne `?lang=sk`.
+- **Responzivita:** zmeňte šírku okna. Od 768 px sa navigácia presunie hore a karty sú v dvoch stĺpcoch. Od 1024 px má mapa bočný panel. Na mobile (360 × 720) rozloženie zodpovedá rámcom vo Figme.
 
 **Simulácia a hlasový vstup:**
 
@@ -60,8 +60,8 @@ Odkaz: **DOPLNIŤ**
 - **Kratší hlavný scenár.** V návrhu viedla cesta Home → Mapa → detail → hovor. Teraz vedie výber núdze priamo na obrazovku s tlačidlom *Volať 112* a poloha je zhrnutá priamo na nej. Mapa je voliteľná kontrola.
 - **Problémové stavy namiesto jediného ideálneho.** Návrh poznal iba „LIVE ±5 m“. Pribudli stavy hľadania, slabého a chýbajúceho GPS. Polohu možno zadať adresou alebo špendlíkom. Pri zlyhaní hovoru je k dispozícii opakovanie a núdzová SMS.
 - **Spätná väzba pri odoslaní podrobností.** Tlačidlo *Send* v návrhu nič neukázalo. Teraz má pole viditeľný label, validáciu, zoznam odoslaných správ s časom a hlasový vstup.
-- **Obrazovka hovoru ukazuje stav.** Pribudol stav *spája sa → spojené* s časovačom a potvrdením odoslanej polohy. *Ukončiť hovor* je červené a vyžaduje potvrdenie.
-- **Konzistentnosť.** Na obrazovke *Iná núdza* bolo *Volať 112* obrysové tlačidlo na konci stránky. Teraz je všade rovnaké primárne tlačidlo hore. Hlavičky obrazoviek sú zjednotené.
+- **Obrazovka hovoru ukazuje stav.** Pribudol stav *spája sa → spojené* s časovačom a potvrdením odoslanej polohy. *End call* (aj šípka späť počas hovoru) vyžaduje potvrdenie.
+- **Vizuálna zhoda s návrhom.** Rozmery, písmo (Inter), farby a rozloženie obrazoviek sú prenesené 1:1 z Figma rámcov 360 × 720. Nové prvky (poloha na obrazovke núdze, problémové stavy, hlasový vstup) používajú štýly existujúcich boxov a tlačidiel.
 - **Obsah protokolov.** Protokol uvádzal „Call 101 or 112“ – 101 nie je slovenské tiesňové číslo. Opravené na 150 (hasiči) a 112.
 - **Jazyk a prístupnosť.** Pribudli slovenčina s prepínačom SK/EN, prístupné názvy ikonových tlačidiel, stav polohy nielen farbou, ovládanie mapy klávesnicou a rozloženie pre tablet a desktop.
 
@@ -81,7 +81,7 @@ Pri implementácii problémového scenára sa ukázalo, že poloha nesmie byť p
 
 ### Čo by som testoval alebo zmenil v ďalšej iterácii
 
-- Čas od otvorenia aplikácie po stlačenie *Volať 112*: porovnať s pôvodným návrhom, kde bola mapa povinná.
+- Čas od otvorenia aplikácie po stlačenie *Call 112*: porovnať s pôvodným návrhom, kde bola mapa povinná.
 - Či používatelia v časovej tiesni pochopia stav polohy (*Slabé GPS*, *Bez GPS signálu*) a nájdu náhradné riešenie.
 - Či formulár na podrobnosti pred hovorom neodvádza pozornosť od volania. Možno by mal byť dostupný až počas hovoru.
 - Skutočné Geolocation API a správanie pri výpadku dát.

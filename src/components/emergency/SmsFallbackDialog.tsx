@@ -58,7 +58,10 @@ export function SmsFallbackDialog({ type, onSent }: SmsFallbackDialogProps) {
       }}
     >
       <DialogTrigger asChild>
-        <Button variant="outline" size="lg" className="w-full">
+        <Button
+          variant="outline"
+          className="h-[55px] w-full gap-3 rounded-lg border-border-strong text-base shadow-none"
+        >
           <MessageSquareText />
           {t.sms.open}
         </Button>

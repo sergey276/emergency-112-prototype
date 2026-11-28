@@ -71,8 +71,18 @@ export function DemoBar() {
           <FlaskConical className="size-4" aria-hidden="true" />
           {t.demo.label}
         </span>
-        <OptionGroup legend={t.demo.gps} value={gpsMode} options={gpsOptions} onChange={setGpsMode} />
-        <OptionGroup legend={t.demo.call} value={callMode} options={callOptions} onChange={setCallMode} />
+        <OptionGroup
+          legend={t.demo.gps}
+          value={gpsMode}
+          options={gpsOptions}
+          onChange={setGpsMode}
+        />
+        <OptionGroup
+          legend={t.demo.call}
+          value={callMode}
+          options={callOptions}
+          onChange={setCallMode}
+        />
       </div>
     </aside>
   );

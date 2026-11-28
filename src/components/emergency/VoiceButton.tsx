@@ -18,6 +18,7 @@ interface VoiceButtonProps {
   onStatus: (message: string) => void;
   /** Must be a stable function (e.g. a state setter). */
   onListeningChange: (listening: boolean) => void;
+  className?: string;
 }
 
 /**
@@ -30,6 +31,7 @@ export function VoiceButton({
   statusId,
   onStatus,
   onListeningChange,
+  className,
 }: VoiceButtonProps) {
   const { t, lang } = useLanguage();
   const [fallbackListening, setFallbackListening] = useState(false);
@@ -73,15 +75,19 @@ export function VoiceButton({
   return (
     <Button
       type="button"
-      variant={listening ? "destructive" : "outline"}
+      variant={listening ? "destructive" : "ghost"}
       size="icon"
       aria-label={listening ? t.voice.stop : t.voice.start}
       aria-pressed={listening}
       aria-describedby={statusId}
       onClick={handleClick}
-      className={cn(listening && "motion-safe:animate-pulse")}
+      className={cn("shrink-0", listening && "motion-safe:animate-pulse", className)}
     >
-      {listening && speechSupported ? <Square className="fill-current" /> : <Mic className="size-5" />}
+      {listening && speechSupported ? (
+        <Square className="fill-current" />
+      ) : (
+        <Mic className="size-5 stroke-[1.75]" />
+      )}
     </Button>
   );
 }

@@ -4,7 +4,7 @@ import { House, MapPin } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { cn } from "@/lib/utils";
 
-/** Bottom tab bar on phones; on larger screens it moves to the top of the page. */
+/** Tab bar from the Figma frames; on larger screens it moves to the top of the page. */
 export function BottomNav() {
   const { t } = useLanguage();
   const items = [
@@ -15,9 +15,9 @@ export function BottomNav() {
   return (
     <nav
       aria-label={t.nav.label}
-      className="sticky bottom-0 z-20 border-t bg-background md:static md:border-t-0 md:border-b"
+      className="sticky bottom-0 z-20 border-t bg-background pb-[env(safe-area-inset-bottom)] md:static md:border-t-0 md:border-b md:pb-0"
     >
-      <ul className="mx-auto flex max-w-md justify-around md:max-w-5xl md:justify-start md:gap-2 md:px-5">
+      <ul className="mx-auto flex h-[74px] max-w-md items-center justify-between px-[22px] md:h-auto md:max-w-5xl md:justify-start md:gap-2 md:px-5">
         {items.map(({ to, label, icon: Icon, end }) => (
           <li key={to}>
             <NavLink
@@ -25,12 +25,14 @@ export function BottomNav() {
               end={end}
               className={({ isActive }) =>
                 cn(
-                  "flex min-w-24 flex-col items-center gap-1 px-4 py-3 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 md:min-w-0 md:flex-row md:gap-2 md:text-base",
-                  isActive && "font-semibold text-foreground [&_svg]:fill-current",
+                  "flex w-[76px] flex-col items-center gap-1 rounded-md py-1.5 text-sm text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 md:w-auto md:flex-row md:gap-2 md:px-4 md:py-3 md:text-base",
+                  isActive
+                    ? "font-semibold [&_svg]:fill-current [&_svg_circle]:fill-background [&_svg_circle]:stroke-background"
+                    : "text-muted-foreground",
                 )
               }
             >
-              <Icon className="size-6 md:size-5" />
+              <Icon className="size-6 stroke-[1.75]" />
               {label}
             </NavLink>
           </li>

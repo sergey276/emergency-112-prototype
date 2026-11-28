@@ -10,10 +10,10 @@ interface LanguageValue {
 
 const LanguageContext = createContext<LanguageValue | null>(null);
 
-/** Initial language: `?lang=en` in the URL, otherwise Slovak. */
+/** Initial language: `?lang=sk` in the URL, otherwise English (as in the Figma design). */
 function readInitialLang(): Lang {
   const value = new URLSearchParams(window.location.search).get("lang");
-  return LANGUAGES.includes(value as Lang) ? (value as Lang) : "sk";
+  return LANGUAGES.includes(value as Lang) ? (value as Lang) : "en";
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {

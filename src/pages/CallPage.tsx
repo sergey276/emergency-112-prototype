@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
-import { Phone, PhoneOff, RotateCcw, WifiOff } from "lucide-react";
+import { Phone, RotateCcw, WifiOff } from "lucide-react";
 
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CallWave } from "@/components/emergency/CallWave";
@@ -16,7 +16,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { isEmergencyType, type EmergencyType } from "@/data/emergencies";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -30,13 +29,16 @@ export function CallPage() {
   return <ActiveCall key={type} type={type} />;
 }
 
+/** Figma frame 07 · Emergency – "Calling 112…" (360 × 720). */
 function ActiveCall({ type }: { type: EmergencyType }) {
   const { t } = useLanguage();
   const navigate = useNavigate();
   const { phase, connectedAt, retry } = useCallSimulation();
   const [smsSent, setSmsSent] = useState(false);
+  const [confirmEnd, setConfirmEnd] = useState(false);
   const now = useNow();
   const protocolPath = `/emergency/${type}/protocol`;
+  const failed = phase === "failed";
 
   const title = {
     connecting: t.call.connecting,
@@ -46,102 +48,102 @@ function ActiveCall({ type }: { type: EmergencyType }) {
 
   return (
     <>
-      <PageHeader title={t.call.header} hideBack={phase !== "failed"} />
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center gap-6 px-5 py-8">
+      {/* Leaving an active call by the back arrow asks first, like "End call". */}
+      <PageHeader
+        title={t.call.header}
+        variant="center"
+        onBack={failed ? undefined : () => setConfirmEnd(true)}
+      />
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center px-6 pb-6">
         <div
           className={cn(
-            "flex size-36 items-center justify-center rounded-full border bg-muted",
-            phase === "failed" && "border-destructive/40 text-destructive",
+            "mt-[59px] flex size-[127px] items-center justify-center rounded-full border bg-muted",
+            failed && "border-destructive/40 text-destructive",
           )}
         >
-          {phase === "failed" ? (
-            <WifiOff className="size-14" aria-hidden="true" />
+          {failed ? (
+            <WifiOff className="size-12 stroke-[1.5]" aria-hidden="true" />
           ) : (
-            <Phone className="size-14 fill-foreground" aria-hidden="true" />
+            <Phone className="size-12 fill-foreground stroke-0" aria-hidden="true" />
           )}
         </div>
 
-        <div className="text-center" role="status" aria-live="polite">
-          <h2 className="text-4xl font-bold">{title}</h2>
+        <div className="mt-4 text-center" role="status" aria-live="polite">
+          <h2 className="text-[28px] leading-[34px] font-bold">{title}</h2>
           {phase === "connected" && connectedAt && (
-            <p className="mt-2 text-xl text-muted-foreground tabular-nums">
+            <p className="mt-1 text-[15px] text-muted-foreground tabular-nums">
               {formatDuration(secondsAgo(connectedAt, now))}
             </p>
           )}
         </div>
 
-        {phase === "failed" ? (
+        {failed ? (
           <>
-            <Alert variant="destructive">
+            <Alert variant="destructive" className="mt-8 text-[13px]">
               <WifiOff />
               <AlertTitle>{t.call.noSignalTitle}</AlertTitle>
               <AlertDescription>{t.call.noSignalText}</AlertDescription>
             </Alert>
             {smsSent && (
-              <Alert>
+              <Alert className="mt-3 text-[13px]">
                 <AlertTitle>{t.call.smsSentTitle}</AlertTitle>
                 <AlertDescription>{t.call.smsSentText}</AlertDescription>
               </Alert>
             )}
-            <div className="mt-auto flex w-full flex-col gap-3">
-              <Button size="xl" className="w-full" onClick={retry}>
-                <RotateCcw />
+            <div className="mt-auto flex w-full flex-col gap-3 pt-8">
+              <Button size="xl" className="w-full gap-3" onClick={retry}>
+                <RotateCcw className="stroke-[1.75]" />
                 {t.call.retry}
               </Button>
               <SmsFallbackDialog type={type} onSent={() => setSmsSent(true)} />
-              <Button asChild variant="ghost" size="lg">
+              <Button asChild variant="ghost" className="h-11 text-[15px]">
                 <Link to={protocolPath}>{t.call.whatNow}</Link>
               </Button>
             </div>
           </>
         ) : (
           <>
-            <CallWave active={phase === "connected"} />
-            <Alert>
-              <AlertTitle>{t.call.stayTitle}</AlertTitle>
-              <AlertDescription className="gap-2">
-                <p>{t.call.stayText}</p>
-                {phase === "connected" && <SharedLocationNote />}
-              </AlertDescription>
-            </Alert>
-            <EndCallButton onConfirm={() => navigate(protocolPath)} />
+            <CallWave
+              active={phase === "connected"}
+              className={phase === "connected" ? "mt-[46px]" : "mt-[70px]"}
+            />
+            <div role="note" className="mt-[13px] w-full rounded-lg border px-4 py-2">
+              <p className="text-[12.5px] font-semibold">{t.call.stayTitle}</p>
+              <p className="text-[13px] text-muted-foreground">{t.call.stayText}</p>
+              {phase === "connected" && <SharedLocationNote />}
+            </div>
+            <Button
+              variant="outline"
+              onClick={() => setConfirmEnd(true)}
+              className="mt-[71px] h-[59px] w-full gap-3 rounded-lg border-border-strong text-[22px] font-medium shadow-none"
+            >
+              <Phone className="size-[22px] fill-foreground stroke-0" />
+              {t.call.end}
+            </Button>
           </>
         )}
 
-        <p className="text-center text-xs text-muted-foreground">{t.call.disclaimer}</p>
+        <p className="mt-4 text-center text-xs text-muted-foreground">{t.call.disclaimer}</p>
       </div>
-    </>
-  );
-}
 
-/** Ending an emergency call by mistake is costly, so it asks for confirmation. */
-function EndCallButton({ onConfirm }: { onConfirm: () => void }) {
-  const { t } = useLanguage();
-
-  return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="destructive" size="xl" className="mt-auto w-full">
-          <PhoneOff />
-          {t.call.end}
-        </Button>
-      </DialogTrigger>
-      <DialogContent closeLabel={t.close}>
-        <DialogHeader>
-          <DialogTitle>{t.call.endConfirmTitle}</DialogTitle>
-          <DialogDescription>{t.call.endConfirmText}</DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button variant="outline" size="lg">
-              {t.call.stay}
+      <Dialog open={confirmEnd} onOpenChange={setConfirmEnd}>
+        <DialogContent closeLabel={t.close}>
+          <DialogHeader>
+            <DialogTitle>{t.call.endConfirmTitle}</DialogTitle>
+            <DialogDescription>{t.call.endConfirmText}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline" size="lg">
+                {t.call.stay}
+              </Button>
+            </DialogClose>
+            <Button variant="destructive" size="lg" onClick={() => navigate(protocolPath)}>
+              {t.call.end}
             </Button>
-          </DialogClose>
-          <Button variant="destructive" size="lg" onClick={onConfirm}>
-            {t.call.end}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
