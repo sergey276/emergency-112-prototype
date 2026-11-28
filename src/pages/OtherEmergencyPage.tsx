@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { MapPin, Phone, RefreshCw, Send } from "lucide-react";
 
 import { PageHeader } from "@/components/layout/PageHeader";
-import { LiveBadge } from "@/components/emergency/LiveBadge";
+import { LocationProblem } from "@/components/emergency/LocationProblem";
+import { LocationStatusBadge } from "@/components/emergency/LocationStatusBadge";
 import { MapControls } from "@/components/emergency/MapControls";
 import { SimulatedMap } from "@/components/emergency/SimulatedMap";
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,7 @@ import { useLocation } from "@/state/LocationContext";
 
 export function OtherEmergencyPage() {
   const emergency = emergencies.other;
-  const { coords, accuracy, refresh } = useLocation();
+  const { coords, accuracy, displayStatus, hasProblem, setManualCoords, refresh } = useLocation();
   const [zoom, setZoom] = useState(1);
 
   return (
@@ -28,27 +29,36 @@ export function OtherEmergencyPage() {
 
         <SimulatedMap
           coords={coords}
-          accuracy={accuracy}
+          accuracy={displayStatus === "manual" ? null : accuracy}
           zoom={zoom}
+          onPick={hasProblem ? setManualCoords : undefined}
           className="aspect-[4/3] rounded-xl border"
         >
           <div className="absolute top-3 left-3 flex items-start gap-3">
             <MapControls zoom={zoom} onZoomChange={setZoom} onRecenter={() => setZoom(1)} />
-            <LiveBadge compact />
+            <LocationStatusBadge />
           </div>
         </SimulatedMap>
 
         <div className="flex items-center gap-4 rounded-xl border bg-muted p-4">
           <MapPin className="size-6 shrink-0" />
           <div className="flex-1">
-            <p className="text-sm text-muted-foreground">GPS coordinates (±{accuracy ?? "?"} m):</p>
-            <p className="text-lg font-medium tabular-nums">{coords ? formatCoords(coords) : "—"}</p>
+            <p className="text-sm text-muted-foreground">
+              {displayStatus === "manual"
+                ? "Location set manually:"
+                : `GPS coordinates (±${accuracy ?? "?"} m):`}
+            </p>
+            <p className="text-lg font-medium tabular-nums">
+              {coords ? formatCoords(coords) : "Unknown"}
+            </p>
           </div>
           <button onClick={refresh} className="flex flex-col items-center text-xs text-muted-foreground">
             <RefreshCw className="size-5 text-foreground" />
             Update in real time
           </button>
         </div>
+
+        <LocationProblem mapLink="/map?for=other" />
 
         <div className="flex flex-col gap-3 rounded-xl border bg-muted p-4">
           <p className="flex items-center gap-3 font-medium">

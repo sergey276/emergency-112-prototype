@@ -1,16 +1,18 @@
-import { MapPin } from "lucide-react";
+import { MapPin, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 
+import { LocationStatusBadge } from "@/components/emergency/LocationStatusBadge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { formatCoords } from "@/data/location";
 import { useLocation } from "@/state/LocationContext";
 
 export function LocationCard() {
-  const { coords, accuracy } = useLocation();
-  const text = coords ? formatCoords(coords) : "—";
+  const { coords, accuracy, displayStatus, resetToGps } = useLocation();
+  const text = coords ? formatCoords(coords) : "Location unknown";
 
   async function copy() {
+    if (!coords) return;
     await navigator.clipboard?.writeText(text);
     toast.success("Coordinates copied");
   }
@@ -22,16 +24,24 @@ export function LocationCard() {
         <div className="flex-1">
           <h2 className="text-xl font-semibold">Your location</h2>
           <p className="text-lg tabular-nums">{text}</p>
+          {displayStatus === "live" && (
+            <p className="text-sm text-muted-foreground">Accuracy ±{accuracy} m</p>
+          )}
         </div>
       </div>
-      <div className="mx-5 flex items-center justify-between gap-3 border-t pt-3">
-        <span className="flex items-center gap-2 text-muted-foreground">
-          <span className="size-2.5 rounded-full bg-success" />
-          Accuracy ±{accuracy ?? "?"} m · live
-        </span>
-        <Button variant="outline" onClick={copy}>
-          Copy
-        </Button>
+      <div className="mx-5 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
+        <LocationStatusBadge className="shadow-none" />
+        <div className="flex gap-2">
+          {displayStatus === "manual" && (
+            <Button variant="ghost" onClick={resetToGps}>
+              <RotateCcw />
+              Use GPS
+            </Button>
+          )}
+          <Button variant="outline" onClick={copy} disabled={!coords}>
+            Copy
+          </Button>
+        </div>
       </div>
     </Card>
   );

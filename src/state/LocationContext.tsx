@@ -25,7 +25,13 @@ export interface LocationState {
   manualAddress: string;
 }
 
+/** Status shown to the user – a manually placed pin overrides the GPS status. */
+export type DisplayStatus = LocationStatus | "manual";
+
 interface LocationValue extends LocationState {
+  displayStatus: DisplayStatus;
+  /** True when the dispatcher would not get a reliable position from GPS alone. */
+  hasProblem: boolean;
   setManualCoords: (coords: Coords) => void;
   setManualAddress: (address: string) => void;
   resetToGps: () => void;
@@ -109,10 +115,18 @@ export function LocationProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(() => setRefreshKey((k) => k + 1), []);
 
-  const value = useMemo(
-    () => ({ ...state, setManualCoords, setManualAddress, resetToGps, refresh }),
-    [state, setManualCoords, setManualAddress, resetToGps, refresh],
-  );
+  const value = useMemo(() => {
+    const displayStatus: DisplayStatus = state.source === "manual" ? "manual" : state.status;
+    return {
+      ...state,
+      displayStatus,
+      hasProblem: displayStatus === "weak" || displayStatus === "unavailable",
+      setManualCoords,
+      setManualAddress,
+      resetToGps,
+      refresh,
+    };
+  }, [state, setManualCoords, setManualAddress, resetToGps, refresh]);
 
   return <LocationContext.Provider value={value}>{children}</LocationContext.Provider>;
 }
