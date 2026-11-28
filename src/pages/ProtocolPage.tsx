@@ -1,4 +1,5 @@
 import { Link, Navigate, useParams } from "react-router-dom";
+import { MapPin, Phone } from "lucide-react";
 
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ProtocolList } from "@/components/emergency/ProtocolList";
@@ -13,11 +14,23 @@ export function ProtocolPage() {
   return (
     <>
       <PageHeader title={emergency.protocolTitle} backTo="/" />
-      <div className="mx-auto flex w-full max-w-md flex-col gap-10 px-5 py-10">
+      <div className="mx-auto flex w-full max-w-md flex-col gap-8 px-5 py-8">
+        <p className="text-lg text-muted-foreground">Follow these steps while you wait for help.</p>
         <ProtocolList steps={emergency.protocol} />
-        <Button asChild variant="outline" size="lg" className="mx-auto w-56 rounded-full border-foreground">
-          <Link to="/map">View Map</Link>
-        </Button>
+        <div className="flex flex-col gap-3">
+          <Button asChild variant="outline" size="lg">
+            <Link to="/map">
+              <MapPin />
+              View Map
+            </Link>
+          </Button>
+          <Button asChild variant="ghost" size="lg">
+            <Link to={`/emergency/${type}/call`}>
+              <Phone />
+              Call 112 again
+            </Link>
+          </Button>
+        </div>
       </div>
     </>
   );

@@ -52,7 +52,7 @@ export const emergencies: Record<EmergencyType, Emergency> = {
       { text: "Pull the alarm and use a fire extinguisher (if safe)", icon: FireExtinguisher },
       { text: "Use stairs, not the elevator, to evacuate", icon: Footprints },
       { text: "Move to a designated safe meeting point outside", icon: Shield },
-      { text: "Call 101 or 112 once you are safe", icon: Phone },
+      { text: "Once you are safe, call 150 (fire brigade) or 112 if nobody has yet", icon: Phone },
     ],
   },
   accident: {
@@ -66,10 +66,10 @@ export const emergencies: Record<EmergencyType, Emergency> = {
     protocolTitle: "Traffic accident Protocol",
     protocol: [
       { text: "Stay calm and ensure your safety", icon: PersonStanding },
-      { text: "Turn on hazard lights", icon: TriangleAlert },
+      { text: "Turn on hazard lights and set up the warning triangle", icon: TriangleAlert },
       { text: "Check for injuries", icon: HeartPulse },
       { text: "Move to a safe location if possible", icon: Shield },
-      { text: "Wait for the Quick Response Team", icon: Siren },
+      { text: "Wait for rescuers and follow their instructions", icon: Siren },
     ],
   },
   other: {
@@ -84,7 +84,7 @@ export const emergencies: Record<EmergencyType, Emergency> = {
     protocol: [
       { text: "Stay calm and ensure your safety", icon: User },
       { text: "Assess the danger around you", icon: Eye },
-      { text: "Call emergency services: 112", icon: Phone },
+      { text: "Keep your phone on – the dispatcher may call you back", icon: Phone },
       { text: "Check for injuries and help others if safe", icon: HeartPulse },
       { text: "Move to a safe location", icon: Shield },
       { text: "Follow official instructions and wait for rescuers", icon: User },
