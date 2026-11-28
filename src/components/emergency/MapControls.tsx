@@ -1,6 +1,7 @@
 import { LocateFixed, Minus, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 interface MapControlsProps {
   zoom: number;
@@ -12,14 +13,15 @@ export const MIN_ZOOM = 1;
 export const MAX_ZOOM = 3;
 
 export function MapControls({ zoom, onZoomChange, onRecenter }: MapControlsProps) {
+  const { t } = useLanguage();
   return (
-    <div role="group" aria-label="Map controls" className="flex flex-col gap-3">
+    <div role="group" aria-label={t.map.controls} className="flex flex-col gap-3">
       <div className="flex flex-col overflow-hidden rounded-lg border bg-background shadow-sm">
         <Button
           variant="ghost"
           size="icon"
           className="rounded-none"
-          aria-label="Zoom in"
+          aria-label={t.map.zoomIn}
           disabled={zoom >= MAX_ZOOM}
           onClick={() => onZoomChange(Math.min(MAX_ZOOM, zoom + 0.5))}
         >
@@ -29,7 +31,7 @@ export function MapControls({ zoom, onZoomChange, onRecenter }: MapControlsProps
           variant="ghost"
           size="icon"
           className="rounded-none border-t"
-          aria-label="Zoom out"
+          aria-label={t.map.zoomOut}
           disabled={zoom <= MIN_ZOOM}
           onClick={() => onZoomChange(Math.max(MIN_ZOOM, zoom - 0.5))}
         >
@@ -40,7 +42,7 @@ export function MapControls({ zoom, onZoomChange, onRecenter }: MapControlsProps
         variant="outline"
         size="icon"
         className="shadow-sm"
-        aria-label="Center map on my location"
+        aria-label={t.map.center}
         onClick={onRecenter}
       >
         <LocateFixed className="size-6" />

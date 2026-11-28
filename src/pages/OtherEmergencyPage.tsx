@@ -9,25 +9,26 @@ import { LocationStatusBadge } from "@/components/emergency/LocationStatusBadge"
 import { MapControls } from "@/components/emergency/MapControls";
 import { SimulatedMap } from "@/components/emergency/SimulatedMap";
 import { Button } from "@/components/ui/button";
-import { emergencies } from "@/data/emergencies";
 import { formatCoords } from "@/data/location";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { useLocation } from "@/state/LocationContext";
 
 export function OtherEmergencyPage() {
-  const emergency = emergencies.other;
+  const { t } = useLanguage();
+  const texts = t.emergencies.other;
   const { coords, accuracy, displayStatus, hasProblem, setManualCoords, refresh } = useLocation();
   const [zoom, setZoom] = useState(1);
 
   return (
     <>
-      <PageHeader title={emergency.screenTitle} />
+      <PageHeader title={texts.screenTitle} />
       <div className="mx-auto grid w-full max-w-md grid-cols-1 content-start gap-5 px-5 py-6 lg:max-w-5xl lg:grid-cols-2 lg:gap-x-12">
         <section aria-labelledby="other-question" className="flex flex-col gap-5">
           <div>
             <h2 id="other-question" className="text-4xl font-bold">
-              {emergency.question}
+              {texts.question}
             </h2>
-            <p className="mt-2 text-lg text-muted-foreground">{emergency.subtitle}</p>
+            <p className="mt-2 text-lg text-muted-foreground">{texts.subtitle}</p>
           </div>
 
           <CallButton type="other" />
@@ -37,7 +38,6 @@ export function OtherEmergencyPage() {
             accuracy={displayStatus === "manual" ? null : accuracy}
             zoom={zoom}
             onPick={hasProblem ? setManualCoords : undefined}
-            label="Map with your location"
             className="aspect-[4/3] rounded-xl border"
           >
             <div className="absolute top-3 left-3 flex items-start gap-3">
@@ -47,32 +47,28 @@ export function OtherEmergencyPage() {
           </SimulatedMap>
         </section>
 
-        <section aria-label="Location and details" className="flex flex-col gap-5">
+        <section aria-label={t.emergency.detailsSection} className="flex flex-col gap-5">
           <div className="flex items-center gap-4 rounded-xl border bg-muted p-4">
             <MapPin className="size-6 shrink-0" />
             <div className="flex-1">
               <p className="text-sm text-muted-foreground">
                 {displayStatus === "manual"
-                  ? "Location set manually:"
-                  : `GPS coordinates (±${accuracy ?? "?"} m):`}
+                  ? t.location.setManuallyLabel
+                  : t.location.gpsCoords(accuracy)}
               </p>
               <p className="text-lg font-medium tabular-nums">
-                {coords ? formatCoords(coords) : "Unknown"}
+                {coords ? formatCoords(coords) : t.location.unknown}
               </p>
             </div>
             <Button variant="ghost" onClick={refresh}>
               <RefreshCw />
-              Refresh
+              {t.location.refresh}
             </Button>
           </div>
 
           <LocationProblem mapLink="/map?for=other" />
 
-          <DetailsForm
-            type="other"
-            label="Describe your situation"
-            hint="What happened, how many people need help and anything that helps rescuers find you."
-          />
+          <DetailsForm type="other" label={t.details.otherLabel} hint={t.details.otherHint} />
         </section>
       </div>
     </>

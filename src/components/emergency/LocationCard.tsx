@@ -5,6 +5,7 @@ import { LocationStatusBadge } from "@/components/emergency/LocationStatusBadge"
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { formatCoords } from "@/data/location";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { useLocation } from "@/state/LocationContext";
 
 interface LocationCardProps {
@@ -13,13 +14,14 @@ interface LocationCardProps {
 }
 
 export function LocationCard({ onAdjust }: LocationCardProps) {
+  const { t } = useLanguage();
   const { coords, accuracy, displayStatus, resetToGps } = useLocation();
-  const text = coords ? formatCoords(coords) : "Location unknown";
+  const text = coords ? formatCoords(coords) : t.location.locationUnknown;
 
   async function copy() {
     if (!coords) return;
     await navigator.clipboard?.writeText(text);
-    toast.success("Coordinates copied");
+    toast.success(t.location.copied);
   }
 
   return (
@@ -27,10 +29,10 @@ export function LocationCard({ onAdjust }: LocationCardProps) {
       <div className="flex items-start gap-3 px-4">
         <MapPin className="mt-1 size-7 shrink-0 fill-foreground text-background" />
         <div className="flex flex-1 flex-col items-start gap-1">
-          <h2 className="text-lg font-semibold">Your location</h2>
+          <h2 className="text-lg font-semibold">{t.location.yourLocation}</h2>
           <p className="text-lg tabular-nums">{text}</p>
-          {displayStatus === "live" && (
-            <p className="text-sm text-muted-foreground">Accuracy ±{accuracy} m</p>
+          {displayStatus === "live" && accuracy !== null && (
+            <p className="text-sm text-muted-foreground">{t.location.accuracy(accuracy)}</p>
           )}
           <LocationStatusBadge className="shadow-none" />
         </div>
@@ -39,17 +41,17 @@ export function LocationCard({ onAdjust }: LocationCardProps) {
         {displayStatus === "manual" && (
           <Button variant="ghost" onClick={resetToGps}>
             <RotateCcw />
-            Use GPS
+            {t.location.useGps}
           </Button>
         )}
         {onAdjust && (
           <Button variant="outline" onClick={onAdjust}>
             <Pencil />
-            Adjust pin
+            {t.location.adjustPin}
           </Button>
         )}
-        <Button variant="outline" onClick={copy} disabled={!coords} aria-label="Copy coordinates">
-          Copy
+        <Button variant="outline" onClick={copy} disabled={!coords} aria-label={t.location.copyLabel}>
+          {t.location.copy}
         </Button>
       </div>
     </Card>

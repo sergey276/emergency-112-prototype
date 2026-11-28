@@ -1,6 +1,7 @@
 import { useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 
 import { BASE_COORDS, type Coords } from "@/data/location";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { cn } from "@/lib/utils";
 
 /*
@@ -51,8 +52,6 @@ interface SimulatedMapProps {
   zoom?: number;
   /** When provided, clicking the map (or arrow keys) moves the pin there. */
   onPick?: (coords: Coords, via: "pointer" | "keyboard") => void;
-  /** Accessible description of what the map shows. */
-  label?: string;
   className?: string;
   children?: ReactNode;
 }
@@ -62,10 +61,11 @@ export function SimulatedMap({
   accuracy,
   zoom = 1,
   onPick,
-  label = "Map with your location",
   className,
   children,
 }: SimulatedMapProps) {
+  const { t } = useLanguage();
+  const label = t.location.mapLabel;
   const groupRef = useRef<SVGGElement>(null);
   const pin = coords ? coordsToPoint(coords) : null;
   const focus = pin ?? { x: CENTER, y: CENTER };
@@ -103,7 +103,7 @@ export function SimulatedMap({
           ? {
               role: "application",
               tabIndex: 0,
-              "aria-label": `${label}. Use arrow keys to move the pin.`,
+              "aria-label": `${label}. ${t.location.mapKeyboardHint}`,
               onKeyDown: handleKeyDown,
             }
           : { role: "img", "aria-label": label })}

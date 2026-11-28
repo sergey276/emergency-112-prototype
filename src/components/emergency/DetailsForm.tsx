@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { EmergencyType } from "@/data/emergencies";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { LOCALES } from "@/i18n/translations";
 import { useReport } from "@/state/ReportContext";
-
-const timeFormat = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" });
 
 interface DetailsFormProps {
   type: EmergencyType;
@@ -17,11 +17,8 @@ interface DetailsFormProps {
 }
 
 /** Optional written details for the dispatcher – with validation and a clear "sent" state. */
-export function DetailsForm({
-  type,
-  label = "Describe the problem",
-  hint = "If possible, provide details about the number of people and injuries.",
-}: DetailsFormProps) {
+export function DetailsForm({ type, label, hint }: DetailsFormProps) {
+  const { t, lang } = useLanguage();
   const { details, sendDetail } = useReport();
   const [text, setText] = useState("");
   const [error, setError] = useState(false);
@@ -29,6 +26,7 @@ export function DetailsForm({
   const hintId = useId();
   const errorId = useId();
   const sent = details[type];
+  const timeFormat = new Intl.DateTimeFormat(LOCALES[lang], { hour: "2-digit", minute: "2-digit" });
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -39,18 +37,19 @@ export function DetailsForm({
     sendDetail(type, text.trim());
     setText("");
     setError(false);
-    toast.success("Details sent to the dispatcher");
+    toast.success(t.details.sentToast);
   }
 
   return (
     <section aria-labelledby={`${fieldId}-label`} className="flex flex-col gap-3 rounded-xl border bg-muted p-4">
       <form onSubmit={submit} className="flex flex-col gap-3" noValidate>
         <Label id={`${fieldId}-label`} htmlFor={fieldId} className="text-base font-semibold">
-          {label} <span className="font-normal text-muted-foreground">(optional)</span>
+          {label ?? t.details.label}{" "}
+          <span className="font-normal text-muted-foreground">{t.details.optional}</span>
         </Label>
         <p id={hintId} className="flex gap-2 text-sm text-muted-foreground">
           <Info className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" />
-          {hint}
+          {hint ?? t.details.hint}
         </p>
         <Textarea
           id={fieldId}
@@ -59,29 +58,29 @@ export function DetailsForm({
             setText(e.target.value);
             if (error) setError(false);
           }}
-          placeholder="e.g. 2 people, one is bleeding, smoke on 3rd floor"
+          placeholder={t.details.placeholder}
           aria-describedby={error ? `${hintId} ${errorId}` : hintId}
           aria-invalid={error || undefined}
           rows={3}
         />
         {error && (
           <p id={errorId} className="text-sm font-medium text-destructive">
-            Write a few words before sending.
+            {t.details.error}
           </p>
         )}
         <Button type="submit" variant="outline" className="self-end">
           <Send />
-          Send to dispatcher
+          {t.details.send}
         </Button>
       </form>
 
       {sent.length > 0 && (
-        <ul aria-label="Sent details" className="flex flex-col gap-2 border-t pt-3">
+        <ul aria-label={t.details.sentList} className="flex flex-col gap-2 border-t pt-3">
           {sent.map((d) => (
             <li key={d.id} className="flex items-start gap-2 text-sm">
               <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
               <span className="flex-1">{d.text}</span>
-              <span className="text-muted-foreground">Sent {timeFormat.format(d.sentAt)}</span>
+              <span className="text-muted-foreground">{t.details.sentAt(timeFormat.format(d.sentAt))}</span>
             </li>
           ))}
         </ul>

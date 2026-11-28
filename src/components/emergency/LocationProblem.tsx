@@ -6,6 +6,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { useLocation } from "@/state/LocationContext";
 
 /**
@@ -13,6 +14,7 @@ import { useLocation } from "@/state/LocationContext";
  * the user gets a way to describe or set the location instead.
  */
 export function LocationProblem({ mapLink }: { mapLink: string }) {
+  const { t } = useLanguage();
   const { displayStatus, accuracy, manualAddress, setManualAddress, refresh } = useLocation();
   const inputId = useId();
   const hintId = useId();
@@ -24,38 +26,35 @@ export function LocationProblem({ mapLink }: { mapLink: string }) {
     <Alert variant={unavailable ? "destructive" : "warning"}>
       {unavailable ? <CircleAlert /> : <TriangleAlert />}
       <AlertTitle>
-        {unavailable ? "We can't find your location" : `Your location is inaccurate (±${accuracy} m)`}
+        {unavailable ? t.problem.unavailableTitle : t.problem.weakTitle(accuracy)}
       </AlertTitle>
       <AlertDescription className="gap-3">
-        <p>
-          You can still call 112. Tell the dispatcher where you are, or add it below so it is
-          shared with the call.
-        </p>
+        <p>{t.problem.text}</p>
         <div className="grid w-full gap-2">
           <Label htmlFor={inputId} className="text-foreground">
-            Street, building or landmark
+            {t.problem.addressLabel}
           </Label>
           <Input
             id={inputId}
             value={manualAddress}
             onChange={(e) => setManualAddress(e.target.value)}
-            placeholder="e.g. Hlavná 25, next to the cathedral"
+            placeholder={t.problem.addressPlaceholder}
             aria-describedby={hintId}
             autoComplete="street-address"
           />
           <span id={hintId} className="text-xs text-muted-foreground">
-            Shared with the dispatcher together with your call.
+            {t.problem.addressHint}
           </span>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="outline">
             <Link to={mapLink}>
               <MapPin />
-              Set pin on map
+              {t.problem.setPin}
             </Link>
           </Button>
           <Button variant="ghost" onClick={refresh}>
-            Try GPS again
+            {t.problem.retryGps}
           </Button>
         </div>
       </AlertDescription>

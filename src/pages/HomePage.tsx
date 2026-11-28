@@ -3,45 +3,50 @@ import { ChevronRight, MapPin, Phone } from "lucide-react";
 
 import { EmergencyOptionCard } from "@/components/emergency/EmergencyOptionCard";
 import { LocationStatusBadge } from "@/components/emergency/LocationStatusBadge";
+import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
 import { SimulationPanel } from "@/components/SimulationPanel";
 import { CITY_NAME } from "@/data/location";
 import { emergencies } from "@/data/emergencies";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useLocation } from "@/state/LocationContext";
 
 export function HomePage() {
-  const { fire, accident, other } = emergencies;
+  const { t } = useLanguage();
   const { hasProblem } = useLocation();
-  useDocumentTitle("Home");
+  useDocumentTitle(t.home.docTitle);
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-6 px-5 py-6 md:max-w-3xl md:py-10">
-      <Link
-        to="/map"
-        aria-label={`Your location: ${CITY_NAME}. Show on map`}
-        className="mx-auto flex items-center gap-2 rounded-full px-4 py-2 text-xl font-medium outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
-      >
-        <MapPin className="size-6" />
-        {CITY_NAME}
-        <ChevronRight className="size-5" />
-      </Link>
-      {hasProblem && <LocationStatusBadge className="mx-auto -mt-4" />}
+      <div className="flex items-center justify-between gap-3">
+        <Link
+          to="/map"
+          aria-label={t.home.locationLink(CITY_NAME)}
+          className="-ml-4 flex items-center gap-2 rounded-full px-4 py-2 text-xl font-medium outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        >
+          <MapPin className="size-6" />
+          {CITY_NAME}
+          <ChevronRight className="size-5" />
+        </Link>
+        <LanguageSwitch />
+      </div>
+      {hasProblem && <LocationStatusBadge className="-mt-4" />}
 
       <div>
         <h1 tabIndex={-1} className="text-4xl font-bold outline-none">
-          What do you need?
+          {t.home.title}
         </h1>
-        <p className="mt-1 text-muted-foreground">Pick one. We call 112 and share your location.</p>
+        <p className="mt-1 text-muted-foreground">{t.home.subtitle}</p>
       </div>
 
       <ul className="grid gap-8 md:grid-cols-2 md:gap-6">
-        {[fire, accident].map((e) => (
-          <li key={e.type}>
+        {(["fire", "accident"] as const).map((type) => (
+          <li key={type}>
             <EmergencyOptionCard
-              to={`/emergency/${e.type}`}
-              label={e.label}
-              description={e.cardDescription}
-              icon={e.icon}
+              to={`/emergency/${type}`}
+              label={t.emergencies[type].label}
+              description={t.emergencies[type].cardDescription}
+              icon={emergencies[type].icon}
             />
           </li>
         ))}
@@ -49,8 +54,8 @@ export function HomePage() {
 
       <EmergencyOptionCard
         to="/emergency/other"
-        label={other.label}
-        description={other.cardDescription}
+        label={t.emergencies.other.label}
+        description={t.emergencies.other.cardDescription}
         icon={Phone}
         size="compact"
       />

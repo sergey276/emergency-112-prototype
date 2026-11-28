@@ -14,28 +14,30 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import type { Emergency } from "@/data/emergencies";
+import type { EmergencyType } from "@/data/emergencies";
 import { formatCoords } from "@/data/location";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { useLocation } from "@/state/LocationContext";
 import { useReport } from "@/state/ReportContext";
 
 interface SmsFallbackDialogProps {
-  emergency: Emergency;
+  type: EmergencyType;
   onSent: () => void;
 }
 
 /** Fallback when a voice call fails – a pre-filled emergency SMS the user can edit. */
-export function SmsFallbackDialog({ emergency, onSent }: SmsFallbackDialogProps) {
+export function SmsFallbackDialog({ type, onSent }: SmsFallbackDialogProps) {
+  const { t } = useLanguage();
   const { coords, manualAddress } = useLocation();
   const { details } = useReport();
   const [open, setOpen] = useState(false);
 
   const prefilled = [
-    `EMERGENCY: ${emergency.label}.`,
-    coords && `GPS: ${formatCoords(coords)}.`,
-    manualAddress && `Address: ${manualAddress}.`,
-    ...details[emergency.type].map((d) => `${d.text.replace(/[.!?]$/, "")}.`),
-    "Please send help.",
+    t.sms.emergency(t.emergencies[type].label),
+    coords && t.sms.gps(formatCoords(coords)),
+    manualAddress && t.sms.address(manualAddress),
+    ...details[type].map((d) => `${d.text.replace(/[.!?]$/, "")}.`),
+    t.sms.help,
   ]
     .filter(Boolean)
     .join(" ");
@@ -43,7 +45,7 @@ export function SmsFallbackDialog({ emergency, onSent }: SmsFallbackDialogProps)
 
   function send() {
     setOpen(false);
-    toast.success("Emergency SMS sent to 112 (simulated)");
+    toast.success(t.sms.sent);
     onSent();
   }
 
@@ -58,18 +60,16 @@ export function SmsFallbackDialog({ emergency, onSent }: SmsFallbackDialogProps)
       <DialogTrigger asChild>
         <Button variant="outline" size="lg" className="w-full">
           <MessageSquareText />
-          Send emergency SMS instead
+          {t.sms.open}
         </Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent closeLabel={t.close}>
         <DialogHeader>
-          <DialogTitle>Emergency SMS to 112</DialogTitle>
-          <DialogDescription>
-            An SMS often gets through when a call does not. Your location is already included.
-          </DialogDescription>
+          <DialogTitle>{t.sms.title}</DialogTitle>
+          <DialogDescription>{t.sms.description}</DialogDescription>
         </DialogHeader>
         <div className="grid gap-2">
-          <Label htmlFor="sms-message">Message</Label>
+          <Label htmlFor="sms-message">{t.sms.message}</Label>
           <Textarea
             id="sms-message"
             value={message}
@@ -79,7 +79,7 @@ export function SmsFallbackDialog({ emergency, onSent }: SmsFallbackDialogProps)
         </div>
         <DialogFooter>
           <Button size="lg" onClick={send} disabled={!message.trim()}>
-            Send SMS
+            {t.sms.send}
           </Button>
         </DialogFooter>
       </DialogContent>

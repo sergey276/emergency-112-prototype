@@ -1,18 +1,20 @@
 import { NavLink } from "react-router-dom";
 import { House, MapPin } from "lucide-react";
 
+import { useLanguage } from "@/i18n/LanguageContext";
 import { cn } from "@/lib/utils";
-
-const items = [
-  { to: "/", label: "Home", icon: House, end: true },
-  { to: "/map", label: "Map", icon: MapPin, end: false },
-];
 
 /** Bottom tab bar on phones; on larger screens it moves to the top of the page. */
 export function BottomNav() {
+  const { t } = useLanguage();
+  const items = [
+    { to: "/", label: t.nav.home, icon: House, end: true },
+    { to: "/map", label: t.nav.map, icon: MapPin, end: false },
+  ];
+
   return (
     <nav
-      aria-label="Main"
+      aria-label={t.nav.label}
       className="sticky bottom-0 z-20 border-t bg-background md:static md:border-t-0 md:border-b"
     >
       <ul className="mx-auto flex max-w-md justify-around md:max-w-5xl md:justify-start md:gap-2 md:px-5">

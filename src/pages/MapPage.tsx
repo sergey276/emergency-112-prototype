@@ -10,9 +10,11 @@ import { SimulatedMap } from "@/components/emergency/SimulatedMap";
 import { Button } from "@/components/ui/button";
 import { isEmergencyType } from "@/data/emergencies";
 import type { Coords } from "@/data/location";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { useLocation } from "@/state/LocationContext";
 
 export function MapPage() {
+  const { t } = useLanguage();
   const { coords, accuracy, displayStatus, hasProblem, setManualCoords } = useLocation();
   const [zoom, setZoom] = useState(1);
   const [adjusting, setAdjusting] = useState(false);
@@ -28,19 +30,19 @@ export function MapPage() {
     // Keyboard users move the pin step by step, so stay in adjust mode for them.
     if (via === "pointer") {
       setAdjusting(false);
-      toast.success("Pin moved – this location will be shared");
+      toast.success(t.map.pinMoved);
     }
   }
 
   const hint = canPick
-    ? "Tap the map where you are to move the pin (or use arrow keys)."
+    ? t.map.hintPick
     : displayStatus === "searching"
-      ? "Looking for your position…"
-      : "Check that the pin shows where you are.";
+      ? t.map.hintSearching
+      : t.map.hintCheck;
 
   return (
     <>
-      <PageHeader title="Map" />
+      <PageHeader title={t.map.title} />
       <p aria-live="polite" className="flex items-center gap-3 border-b bg-background px-5 py-3">
         <Info className="size-5 shrink-0 fill-foreground text-background" />
         {hint}
@@ -51,7 +53,6 @@ export function MapPage() {
           accuracy={displayStatus === "manual" ? null : accuracy}
           zoom={zoom}
           onPick={canPick ? pick : undefined}
-          label="Map with your location"
           className="min-h-[600px] flex-1"
         >
           <div className="absolute top-4 right-4">
@@ -60,7 +61,7 @@ export function MapPage() {
         </SimulatedMap>
 
         <aside
-          aria-label="Your location"
+          aria-label={t.location.yourLocation}
           className="absolute inset-x-4 bottom-4 flex flex-col gap-3 lg:static lg:w-96 lg:justify-end lg:border-l lg:p-6"
         >
           <LocationCard
@@ -70,7 +71,7 @@ export function MapPage() {
             <Button asChild size="lg" className="shadow-md">
               <Link to={returnTo}>
                 <Check />
-                {coords ? "Location is correct – continue" : "Continue without location"}
+                {coords ? t.map.continue : t.map.continueWithout}
               </Link>
             </Button>
           )}

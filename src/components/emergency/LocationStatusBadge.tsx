@@ -1,6 +1,7 @@
 import { CircleAlert, LoaderCircle, Pencil, TriangleAlert } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { cn } from "@/lib/utils";
 import { secondsAgo, useNow } from "@/lib/useNow";
 import { useLocation } from "@/state/LocationContext";
@@ -10,6 +11,7 @@ import { useLocation } from "@/state/LocationContext";
  * so the information is not carried by colour alone.
  */
 export function LocationStatusBadge({ className }: { className?: string }) {
+  const { t } = useLanguage();
   const { displayStatus, updatedAt, accuracy } = useLocation();
   const now = useNow();
 
@@ -17,31 +19,31 @@ export function LocationStatusBadge({ className }: { className?: string }) {
     searching: (
       <>
         <LoaderCircle className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
-        Searching GPS…
+        {t.status.searching}
       </>
     ),
     live: (
       <>
         <span className="size-2.5 rounded-full bg-success" aria-hidden="true" />
-        LIVE · {updatedAt ? secondsAgo(updatedAt, now) : 0} s ago
+        {t.status.live(updatedAt ? secondsAgo(updatedAt, now) : 0)}
       </>
     ),
     weak: (
       <>
         <TriangleAlert className="text-warning" aria-hidden="true" />
-        Weak GPS · ±{accuracy} m
+        {t.status.weak(accuracy)}
       </>
     ),
     unavailable: (
       <>
         <CircleAlert className="text-destructive" aria-hidden="true" />
-        No GPS signal
+        {t.status.unavailable}
       </>
     ),
     manual: (
       <>
         <Pencil aria-hidden="true" />
-        Set manually
+        {t.status.manual}
       </>
     ),
   }[displayStatus];
