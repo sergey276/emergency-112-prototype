@@ -4,7 +4,6 @@ import { ChevronRight, MapPin, Phone } from "lucide-react";
 import { EmergencyOptionCard } from "@/components/emergency/EmergencyOptionCard";
 import { LocationStatusBadge } from "@/components/emergency/LocationStatusBadge";
 import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
-import { SimulationPanel } from "@/components/SimulationPanel";
 import { CITY_NAME } from "@/data/location";
 import { emergencies } from "@/data/emergencies";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -59,8 +58,6 @@ export function HomePage() {
         icon={Phone}
         size="compact"
       />
-
-      <SimulationPanel />
     </div>
   );
 }

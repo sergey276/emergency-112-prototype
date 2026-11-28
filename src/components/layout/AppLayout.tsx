@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Outlet } from "react-router-dom";
 
 import { BottomNav } from "@/components/layout/BottomNav";
+import { DemoBar } from "@/components/layout/DemoBar";
 import { LocationAnnouncer } from "@/components/layout/LocationAnnouncer";
 import { useLanguage } from "@/i18n/LanguageContext";
 
@@ -35,6 +36,9 @@ export function AppLayout({ withNav = false }: AppLayoutProps) {
       >
         <Outlet />
       </main>
+      <div className="max-md:order-first">
+        <DemoBar />
+      </div>
       <LocationAnnouncer />
     </div>
   );
