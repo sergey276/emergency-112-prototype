@@ -1,4 +1,5 @@
-import { ChevronDown, MapPin, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ChevronRight, MapPin, Phone } from "lucide-react";
 
 import { EmergencyOptionCard } from "@/components/emergency/EmergencyOptionCard";
 import { CITY_NAME } from "@/data/location";
@@ -9,11 +10,14 @@ export function HomePage() {
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-6 px-5 py-6">
-      <div className="flex items-center justify-center gap-3 text-2xl font-medium">
+      <Link
+        to="/map"
+        className="mx-auto flex items-center gap-2 rounded-full px-4 py-2 text-xl font-medium hover:bg-accent"
+      >
         <MapPin className="size-6" />
         {CITY_NAME}
-        <ChevronDown className="ml-4 size-5" />
-      </div>
+        <ChevronRight className="size-5" />
+      </Link>
 
       <div>
         <h1 className="text-4xl font-bold">What do you need?</h1>
@@ -24,7 +28,7 @@ export function HomePage() {
         {[fire, accident].map((e) => (
           <EmergencyOptionCard
             key={e.type}
-            to={`/map?for=${e.type}`}
+            to={`/emergency/${e.type}`}
             label={e.label}
             description={e.cardDescription}
             icon={e.icon}

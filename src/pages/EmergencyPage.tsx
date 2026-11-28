@@ -3,6 +3,7 @@ import { Phone } from "lucide-react";
 
 import { PageHeader } from "@/components/layout/PageHeader";
 import { DetailsForm } from "@/components/emergency/DetailsForm";
+import { LocationSummary } from "@/components/emergency/LocationSummary";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { emergencies, isEmergencyType } from "@/data/emergencies";
@@ -35,6 +36,7 @@ export function EmergencyPage() {
             Call 112
           </Link>
         </Button>
+        <LocationSummary mapLink={`/map?for=${type}`} />
         <Alert>
           <AlertTitle>What now?</AlertTitle>
           <AlertDescription>Stay safe. The dispatcher will guide you.</AlertDescription>

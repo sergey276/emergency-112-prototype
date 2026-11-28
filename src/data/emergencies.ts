@@ -42,7 +42,7 @@ export const emergencies: Record<EmergencyType, Emergency> = {
   fire: {
     type: "fire",
     label: "Fire",
-    cardDescription: "Call emergency services",
+    cardDescription: "Fire, smoke or explosion",
     screenTitle: "Fire Emergency",
     question: "Fire emergency?",
     icon: Flame,
@@ -58,7 +58,7 @@ export const emergencies: Record<EmergencyType, Emergency> = {
   accident: {
     type: "accident",
     label: "Accident",
-    cardDescription: "Call emergency services",
+    cardDescription: "Traffic accident, injured people",
     screenTitle: "Accident Emergency",
     question: "Traffic accident?",
     subtitle: "Call 112 immediately and stay safe!",
@@ -75,7 +75,7 @@ export const emergencies: Record<EmergencyType, Emergency> = {
   other: {
     type: "other",
     label: "Other emergency",
-    cardDescription: "Call emergency services",
+    cardDescription: "Anything else – describe it to the dispatcher",
     screenTitle: "Emergency",
     question: "Help us find you",
     subtitle: "Tap and describe your current situation in as much detail as possible.",
