@@ -9,6 +9,7 @@ Aplikácia pomáha človeku v strese (požiar, dopravná nehoda, iná núdza) č
 
 | Čo | Odkaz |
 | --- | --- |
+| Prototyp online | https://sergey276.github.io/emergency-112-prototype/ |
 | Figma návrh (UX2) | https://www.figma.com/design/qfLiFDkB6mQLl440WxQvpf/UX2-Yulian-Shershun?node-id=158-3 |
 | Figma Make projekt | _doplniť odkaz_ |
 | Videoprezentácia | _doplniť odkaz_ |
