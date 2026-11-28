@@ -13,7 +13,7 @@ export function HomePage() {
   useDocumentTitle(t.home.docTitle);
 
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col px-6 md:max-w-3xl">
+    <div className="mx-auto flex w-full max-w-md flex-col px-6">
       {/* In the frame the location group sits ~20 px right of centre. */}
       <div className="flex h-20 items-center justify-center pl-10">
         <Link
@@ -32,7 +32,7 @@ export function HomePage() {
       </h1>
       <p className="mt-0.5 text-[13px] text-muted-foreground">{t.home.subtitle}</p>
 
-      <ul className="mt-[15px] grid gap-[39px] md:grid-cols-2 md:gap-6">
+      <ul className="mt-[15px] grid gap-[39px]">
         {(["fire", "accident"] as const).map((type) => (
           <li key={type}>
             {/* As in the Figma prototype: the location is checked on the map first. */}

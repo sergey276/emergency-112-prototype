@@ -39,7 +39,7 @@ Prototyp zodpovedá Figma návrhu 1:1 (rámce 360 × 720). Najlepšie ho zobraz�
 - **Problémový scenár (zlyhanie hovoru):** adresa s `?call=fails`. Po 2 s sa zobrazí *Call failed*.
   - Ponúkne sa *Try calling again*.
   - Druhou možnosťou je predvyplnená núdzová SMS s polohou.
-- **Responzivita:** zmeňte šírku okna. Od 768 px sa navigácia presunie hore a karty na Home sú v dvoch stĺpcoch. Od 1024 px má mapa bočný panel.
+- **Responzivita:** zmeňte šírku okna. Od 768 px sa navigácia presunie hore, obsah zostáva v jednom stĺpci ako vo Figme.
 
 **Simulácia:**
 

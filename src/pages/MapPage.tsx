@@ -31,7 +31,7 @@ export function MapPage() {
   return (
     <>
       <PageHeader title={t.map.title} variant="map" />
-      <div className="relative flex flex-1 flex-col lg:flex-row">
+      <div className="relative mx-auto flex w-full max-w-md flex-1 flex-col">
         <SimulatedMap
           coords={coords}
           accuracy={displayStatus === "manual" ? null : accuracy}
@@ -57,7 +57,7 @@ export function MapPage() {
 
         <aside
           aria-label={t.location.yourLocation}
-          className="absolute right-[17px] bottom-[18px] left-[21px] lg:static lg:flex lg:w-96 lg:flex-col lg:justify-end lg:border-l lg:p-6"
+          className="absolute right-[17px] bottom-[18px] left-[21px]"
         >
           <LocationCard continueTo={continueTo} />
         </aside>
